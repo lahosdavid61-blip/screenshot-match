@@ -50,16 +50,16 @@ export function Menu() {
   return (
     <section
       id="menu"
-      className="bg-secondary px-5 py-24 text-secondary-foreground md:px-10 md:py-40"
+      className="bg-secondary px-5 py-16 text-secondary-foreground md:px-10 md:py-24"
     >
-      <div className="mx-auto max-w-[1500px]">
+      <div className="mx-auto max-w-[1280px]">
         <SectionHead num="02" kicker={t.menu.kicker} title={t.menu.title} tone="dark" />
-        <div className="mt-16 grid grid-cols-12 gap-6">
+        <div className="mt-9 grid grid-cols-12 gap-x-8 gap-y-6 md:mt-12 lg:gap-x-12">
           <div className="col-span-12 md:col-span-3">
             <div
               role="tablist"
               aria-label={t.menu.kicker}
-              className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-1"
+              className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-0"
             >
               {cats.map((c) => (
                 <button
@@ -70,7 +70,7 @@ export function Menu() {
                     setCat(c);
                     setMoment(null);
                   }}
-                  className={`flex shrink-0 items-center gap-3 py-2 pr-4 text-left font-display text-lg font-semibold transition-opacity md:text-2xl ${cat === c && !moment ? "opacity-100" : "opacity-40 hover:opacity-75"}`}
+                  className={`flex shrink-0 items-center gap-2.5 py-2 pr-3 text-left font-display text-base font-semibold transition-opacity md:text-xl ${cat === c && !moment ? "opacity-100" : "opacity-40 hover:opacity-75"}`}
                 >
                   <span
                     aria-hidden
@@ -85,7 +85,7 @@ export function Menu() {
               initial={reduce ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: reduce ? 0 : 0.25, ease: EASE }}
-              className="mt-8"
+              className="mt-5 hidden md:block"
             >
               <DrinkIllustration
                 category={illustrationCategory}
@@ -93,8 +93,8 @@ export function Menu() {
                 {...(cat === "all" && !moment ? { variant: "menu" as const } : {})}
               />
             </motion.div>
-            <div className="mt-10 border-t border-ivory/20 pt-6">
-              <p className="kicker mb-4 text-ivory/50">{t.menu.moments}</p>
+            <div className="mt-4 border-t border-ivory/20 pt-4 md:mt-6">
+              <p className="kicker mb-3 text-ivory/60">{t.menu.moments}</p>
               <div className="flex flex-wrap gap-2 md:flex-col md:items-start">
                 {(Object.keys(momentCategories) as Moment[]).map((value) => (
                   <button
@@ -109,8 +109,8 @@ export function Menu() {
               </div>
             </div>
           </div>
-          <div className="col-span-12 md:col-span-8 md:col-start-5">
-            <div className="mb-8 flex items-center gap-3 border-b border-ivory/20 pb-3">
+          <div className="col-span-12 min-w-0 md:col-span-9">
+            <div className="mb-5 flex items-center gap-3 border-b border-ivory/20 pb-3">
               <Search aria-hidden className="size-5 text-ivory/50" />
               <label htmlFor="menu-search" className="sr-only">
                 {t.menu.search}
@@ -160,8 +160,8 @@ export function Menu() {
             {items.length === 0 && (
               <p className="border-b border-ivory/20 py-8 text-ivory/60">{t.menu.note}</p>
             )}
-            <div className="mt-10 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <p className="max-w-md italic text-ivory/70">{t.menu.note}</p>
+            <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <p className="max-w-md text-sm leading-relaxed text-ivory/70">{t.menu.note}</p>
               <Magnetic href={business.instagram} external className={btn.lineDark}>
                 Instagram
               </Magnetic>
