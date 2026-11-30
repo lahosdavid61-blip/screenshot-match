@@ -1,0 +1,151 @@
+/* Dedicated loading UI; uses the current DOT theme and existing imagery. */
+.dot-loading-screen {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: var(--background);
+  color: var(--foreground);
+  pointer-events: none;
+  font-family: var(--font-display);
+  isolation: isolate;
+}
+
+.dot-loading-screen--boot {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms var(--ease-dot), visibility 220ms;
+}
+
+html[data-dot-boot="loading"] .dot-loading-screen--boot {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+/* Never obscure a keyboard-focused control, even during a pending route. */
+html:has(body :focus-visible) .dot-loading-screen--boot {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.dot-loading-screen--route {
+  animation: dot-loading-enter 160ms var(--ease-dot) both;
+}
+
+html[data-dot-boot="loading"] .dot-loading-screen--route {
+  visibility: hidden;
+}
+
+.dot-loading-content {
+  width: min(100%, 14rem);
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+}
+
+.dot-loading-logo {
+  display: block;
+  width: clamp(7rem, 22vw, 10rem);
+  height: clamp(7rem, 22vw, 10rem);
+  object-fit: contain;
+}
+
+.dot-loading-rule {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+.dot-loading-accent {
+  position: absolute;
+  inset-inline-start: calc(50% - 3px);
+  top: -2.5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--dot-red);
+}
+
+.dot-loading-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 2rem;
+}
+
+.dot-loading-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--muted-foreground);
+}
+
+.dot-loading-label [data-loading-lang] {
+  display: none;
+}
+
+.dot-loading-label [data-loading-lang="sr"] {
+  display: inline;
+}
+
+html:lang(hu) .dot-loading-screen--route [data-loading-lang="sr"],
+html:lang(en) .dot-loading-screen--route [data-loading-lang="sr"],
+html[data-dot-loading-lang="hu"] .dot-loading-screen--boot [data-loading-lang="sr"],
+html[data-dot-loading-lang="en"] .dot-loading-screen--boot [data-loading-lang="sr"] {
+  display: none;
+}
+
+html:lang(hu) .dot-loading-screen--route [data-loading-lang="hu"],
+html:lang(en) .dot-loading-screen--route [data-loading-lang="en"],
+html[data-dot-loading-lang="hu"] .dot-loading-screen--boot [data-loading-lang="hu"],
+html[data-dot-loading-lang="en"] .dot-loading-screen--boot [data-loading-lang="en"] {
+  display: inline;
+}
+
+/* Optional coffee-bean animation: remove this block along with LoadingCoffeeBean. */
+.dot-loading-bean {
+  display: block;
+  width: 2.15rem;
+  height: 1.6rem;
+  flex: none;
+  transform: rotate(-20deg);
+  transform-origin: center;
+}
+
+.dot-loading-bean-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  clip-path: polygon(1% 43%, 5% 26%, 15% 12%, 30% 3%, 45% 1%, 60% 4%, 73% 11%, 83% 22%, 89% 38%, 89% 55%, 84% 71%, 75% 82%, 62% 89%, 45% 89%, 28% 84%, 14% 76%, 5% 64%, 1% 53%);
+}
+
+html[data-dot-boot="loading"] .dot-loading-screen--boot .dot-loading-bean,
+.dot-loading-screen--route .dot-loading-bean {
+  animation: dot-loading-bean-float 1.6s ease-in-out infinite;
+}
+
+@keyframes dot-loading-bean-float {
+  0%, 100% { transform: translateY(0) rotate(-20deg); }
+  50% { transform: translateY(-4px) rotate(-7deg); }
+}
+
+@keyframes dot-loading-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-loading-screen,
+  .dot-loading-screen .dot-loading-bean {
+    animation: none !important;
+    transition: none !important;
+  }
+}

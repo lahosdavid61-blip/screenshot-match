@@ -188,6 +188,7 @@ const sr = {
     noir: "Crna",
     chalk: "Bela",
   },
+  loading: "Učitavanje",
   menuOpen: "Otvori meni",
   menuClose: "Zatvori meni",
 };
@@ -380,6 +381,7 @@ const hu: Dict = {
     noir: "Fekete",
     chalk: "Fehér",
   },
+  loading: "Betöltés",
   menuOpen: "Menü megnyitása",
   menuClose: "Menü bezárása",
 };
@@ -571,6 +573,7 @@ const en: Dict = {
     noir: "Black",
     chalk: "White",
   },
+  loading: "Loading",
   menuOpen: "Open menu",
   menuClose: "Close menu",
 };

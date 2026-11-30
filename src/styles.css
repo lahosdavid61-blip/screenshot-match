@@ -9,6 +9,7 @@
 @source "../src";
 @import "tw-animate-css";
 @import "./components/site/dot-motion.css";
+@import "./components/site/loading-screen.css";
 
 @custom-variant dark (&:is(.dark *));
 
