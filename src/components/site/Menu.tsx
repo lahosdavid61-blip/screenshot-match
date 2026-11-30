@@ -6,166 +6,85 @@ import { menu, menuCategories, type MenuCategory } from "@/data/menu";
 import { business } from "@/data/business";
 import { EASE, Magnetic, SectionHead, btn } from "./ui";
 import { MenuItem } from "./MenuItem";
-import { DrinkIllustration } from "./DrinkIllustration";
+import { DrinkIllustration, type IllustrationCategory } from "./DrinkIllustration";
 
-type Moment = "morning" | "afternoon" | "friends" | "break";
-
-const momentCategories: Record<Moment, MenuCategory[]> = {
-  morning: ["coffee", "soft"],
-  afternoon: ["coffee", "soft", "wine"],
-  friends: ["beer", "cocktails", "wine"],
-  break: ["coffee", "soft", "beer"],
+const illustrationMap: Record<MenuCategory, IllustrationCategory> = {
+  coffee: "coffee", tea: "coffee", soft: "soft", fresh: "soft",
+  wine: "wine", beer: "beer", spirits: "cocktails",
 };
+const normalize = (value: string) =>
+  value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
 
 export function Menu() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const reduce = useReducedMotion();
-  const [cat, setCat] = useState<MenuCategory | "all">("all");
+  const [cat, setCat] = useState<MenuCategory | "all">("coffee");
   const [query, setQuery] = useState("");
-  const [moment, setMoment] = useState<Moment | null>(null);
   const cats: (MenuCategory | "all")[] = ["all", ...menuCategories];
-  const items = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    const allowed = moment ? momentCategories[moment] : null;
-    return menu.filter((item) => {
-      const matchesCategory = cat === "all" || item.category === cat;
-      const matchesMoment = !allowed || allowed.includes(item.category);
-      const matchesQuery = !normalized || t.menu.items[item.id].toLocaleLowerCase().includes(normalized);
-      return matchesCategory && matchesMoment && matchesQuery;
-    });
-  }, [cat, moment, query, t.menu.items]);
-  const illustrationCategory: MenuCategory =
-    cat === "all"
-      ? moment
-        ? (momentCategories[moment][0] ?? "coffee")
-        : "coffee"
-      : cat;
-
-  const chooseMoment = (value: Moment) => {
-    setMoment(value);
-    setCat("all");
-    setQuery("");
-  };
-
+  const groups = useMemo(() => {
+    const q = normalize(query);
+    return menuCategories.map(category => ({
+      category,
+      items: menu.filter(item => item.category === category &&
+        (q || cat === "all" || item.category === cat) &&
+        (!q || normalize(t.menu.items[item.id]).includes(q) || normalize(t.menu.cats[category]).includes(q))),
+    })).filter(group => group.items.length > 0);
+  }, [cat, query, t]);
+  const active = cat === "all" || query.trim() ? (groups[0]?.category ?? "coffee") : cat;
   return (
-    <section
-      id="menu"
-      className="bg-secondary px-5 py-16 text-secondary-foreground md:px-10 md:py-24"
-    >
+    <section id="menu" className="bg-secondary px-5 py-16 text-secondary-foreground md:px-10 md:py-24">
       <div className="mx-auto max-w-[1280px]">
         <SectionHead num="02" kicker={t.menu.kicker} title={t.menu.title} tone="dark" />
-        <div className="mt-9 grid grid-cols-12 gap-x-8 gap-y-6 md:mt-12 lg:gap-x-12">
-          <div className="col-span-12 md:col-span-3">
-            <div
-              role="tablist"
-              aria-label={t.menu.kicker}
-              className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:gap-0"
-            >
-              {cats.map((c) => (
-                <button
-                  key={c}
-                  role="tab"
-                  aria-selected={cat === c}
-                  onClick={() => {
-                    setCat(c);
-                    setMoment(null);
-                  }}
-                  className={`flex shrink-0 items-center gap-2.5 py-2 pr-3 text-left font-display text-base font-semibold transition-opacity md:text-xl ${cat === c && !moment ? "opacity-100" : "opacity-40 hover:opacity-75"}`}
-                >
-                  <span
-                    aria-hidden
-                    className={`size-2 rounded-full bg-primary transition-transform duration-300 ${cat === c && !moment ? "scale-100" : "scale-0"}`}
-                  />
+        <div className="mt-8 md:mt-12">
+          <div className="flex flex-col gap-4 border-b border-ivory/20 pb-4 lg:flex-row lg:items-center lg:justify-between">
+            <div role="group" aria-label={t.menu.kicker} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              {cats.map(c => (
+                <button key={c} type="button" aria-pressed={!query.trim() && cat === c}
+                  onClick={() => { setCat(c); setQuery(""); }}
+                  className={`relative py-2 text-left font-display text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-primary md:text-base ${!query.trim() && cat === c ? "text-ivory after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary" : "text-ivory/65 hover:text-ivory"}`}>
                   {c === "all" ? t.menu.all : t.menu.cats[c]}
                 </button>
               ))}
             </div>
-            <motion.div
-              key={`${cat}-${moment ?? "none"}-${illustrationCategory}`}
-              initial={reduce ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: reduce ? 0 : 0.25, ease: EASE }}
-              className="mt-5 hidden md:block"
-            >
-              <DrinkIllustration
-                category={illustrationCategory}
-                label={cat === "all" && !moment ? t.menu.all : t.menu.cats[illustrationCategory]}
-                {...(cat === "all" && !moment ? { variant: "menu" as const } : {})}
-              />
-            </motion.div>
-            <div className="mt-4 border-t border-ivory/20 pt-4 md:mt-6">
-              <p className="kicker mb-3 text-ivory/60">{t.menu.moments}</p>
-              <div className="flex flex-wrap gap-2 md:flex-col md:items-start">
-                {(Object.keys(momentCategories) as Moment[]).map((value) => (
-                  <button
-                    key={value}
-                    type="button"
-                    onClick={() => chooseMoment(value)}
-                    className={`border px-3 py-2 text-left font-display text-sm transition-colors ${moment === value ? "border-primary bg-primary text-primary-foreground" : "border-ivory/20 text-ivory/75 hover:border-ivory/60"}`}
-                  >
-                    {t.menu.momentOptions[value]}
-                  </button>
-                ))}
-              </div>
+            <div className="flex min-w-0 items-center gap-2 border-b border-ivory/30 pb-2 lg:w-56 lg:shrink-0">
+              <Search aria-hidden className="size-4 shrink-0 text-ivory/60" />
+              <label htmlFor="menu-search" className="sr-only">{t.menu.search}</label>
+              <input id="menu-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.menu.search}
+                className="w-full min-w-0 bg-transparent text-sm text-ivory outline-none placeholder:text-ivory/50" />
+              {query && <button type="button" aria-label={t.menu.clear} onClick={() => setQuery("")} className="text-ivory/70 hover:text-ivory"><X className="size-4" /></button>}
             </div>
           </div>
-          <div className="col-span-12 min-w-0 md:col-span-9">
-            <div className="mb-5 flex items-center gap-3 border-b border-ivory/20 pb-3">
-              <Search aria-hidden className="size-5 text-ivory/50" />
-              <label htmlFor="menu-search" className="sr-only">
-                {t.menu.search}
-              </label>
-              <input
-                id="menu-search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder={t.menu.search}
-                className="min-w-0 flex-1 bg-transparent font-display text-lg text-ivory outline-none placeholder:text-ivory/40"
-              />
-              {(query || moment) && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setQuery("");
-                    setMoment(null);
-                    setCat("all");
-                  }}
-                  className="kicker flex items-center gap-1 text-ivory/60 hover:text-ivory"
-                >
-                  <X className="size-4" /> {t.menu.clear}
-                </button>
-              )}
-            </div>
-            <ul role="tabpanel" aria-live="polite" className="border-t border-ivory/20">
-              <AnimatePresence mode="popLayout" initial={false}>
-                {items.map((item, index) => (
-                  <motion.li
-                    key={item.id}
-                    layout={!reduce}
-                    initial={reduce ? false : { opacity: 0, y: 14 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: reduce ? 0 : 0.35, ease: EASE, delay: reduce ? 0 : Math.min(index * 0.035, 0.28) }}
-                  >
-                    <MenuItem
-                      item={item}
-                      name={t.menu.items[item.id]}
-                      catLabel={t.menu.cats[item.category]}
-                      priceLabel={t.menu.ask}
-                    />
-                  </motion.li>
+          <div className={`mt-6 grid items-start gap-6 ${cat !== "all" && !query.trim() ? "md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-10" : ""}`}>
+            {cat !== "all" && !query.trim() && (
+              <motion.div key={active} initial={reduce ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: reduce ? 0 : 0.25, ease: EASE }} className="hidden md:block">
+                <DrinkIllustration category={illustrationMap[active]} label={t.menu.cats[active]} />
+              </motion.div>
+            )}
+            <div aria-live="polite" className={`min-w-0 ${cat === "all" || query.trim() ? "grid gap-x-12 gap-y-7 md:grid-cols-2" : ""}`}>
+              <AnimatePresence initial={false} mode="popLayout">
+                {groups.map(group => (
+                  <motion.div key={group.category} layout={!reduce} initial={reduce ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                    transition={{ duration: reduce ? 0 : 0.25, ease: EASE }} className="min-w-0">
+                    <div className="flex items-baseline justify-between gap-3 border-b border-ivory/35 pb-3">
+                      <h3 className="font-display text-lg font-semibold md:text-xl">{t.menu.cats[group.category]}</h3>
+                      <span className="text-xs tracking-widest text-ivory/60">RSD</span>
+                    </div>
+                    <ul>
+                      {group.items.map(item => (
+                        <li key={item.id}><MenuItem item={item} name={t.menu.items[item.id]} lang={lang} /></li>
+                      ))}
+                    </ul>
+                  </motion.div>
                 ))}
               </AnimatePresence>
-            </ul>
-            {items.length === 0 && (
-              <p className="border-b border-ivory/20 py-8 text-ivory/60">{t.menu.note}</p>
-            )}
-            <div className="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <p className="max-w-md text-sm leading-relaxed text-ivory/70">{t.menu.note}</p>
-              <Magnetic href={business.instagram} external className={btn.lineDark}>
-                Instagram
-              </Magnetic>
+              {groups.length === 0 && <p className="py-6 text-sm text-ivory/70">{t.menu.empty}</p>}
             </div>
+          </div>
+          <div className="mt-7 flex flex-col gap-4 border-t border-ivory/20 pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-ivory/65">{t.menu.note}</p>
+            <Magnetic href={business.instagram} external className={btn.lineDark}>Instagram</Magnetic>
           </div>
         </div>
       </div>

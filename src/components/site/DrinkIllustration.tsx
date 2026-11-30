@@ -1,6 +1,6 @@
-import type { MenuCategory } from "@/data/menu";
+export type IllustrationCategory = "coffee" | "beer" | "cocktails" | "wine" | "soft";
 
-const palette: Record<MenuCategory, string> = {
+const palette: Record<IllustrationCategory, string> = {
   coffee: "#c18a5f", beer: "#e8b94f", cocktails: "#d76671", wine: "#a64d70", soft: "#c6d978",
 };
 
@@ -94,7 +94,7 @@ function MenuCard() {
 }
 
 export function DrinkIllustration({ category, label, variant }: {
-  category: MenuCategory;
+  category: IllustrationCategory;
   label: string;
   variant?: "menu";
 }) {

@@ -69,3 +69,7 @@ Source: https://github.com/dont-text-me/RoastedCoffeeDefectDataset (Apache-2.0).
 Regular public-listing schedule adopted for the website:
 Monday–Thursday 08:00–22:00; Friday 08:00–24:00; Saturday and Sunday closed.
 The November 27 research found matching hours on [Restaurant Guru](https://restaurantguru.com/DOT-CONCEPT-BARandstore-Subotica), [WebTrag](https://webtrag.rs/firma/dot-concept-bar-subotica) and the [Dot OSM listing on Kafici.rs](https://kafici.rs/subotica/dot/). The separate Kafici.rs listing with the full venue name does not publish hours. [Restaurants10](https://www.restaurants10.com/CS/Subotica/1389900877980496/Dot-Concept-Bar) gives different Friday/Saturday hours, possibly reflecting earlier or event schedules. Owner confirmation remains pending; the site notes that holidays and special events can differ. The status uses Europe/Belgrade local time, with Friday midnight represented as 24:00.
+
+## Client-supplied printed menu
+
+The client supplied a photograph of the DOT Concept Bar printed price list and clarified the cropped bottom entries: Red Bull 370 RSD, Ultra Energy 250 RSD, Cedevita 240 RSD. The digital menu includes 65 priced entries across seven categories, including separate size variants. Serving sizes not established by the supplied materials are omitted. The photo's publication date is unknown; the website notes that prices may change. This supersedes earlier research statements about unavailable item-level prices. The existing opening-hours configuration was not changed as part of this menu update.

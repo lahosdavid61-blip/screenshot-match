@@ -1,27 +1,15 @@
 import type { MenuItem as Item } from "@/data/menu";
+import type { Lang } from "@/i18n/dict";
 
-export function MenuItem({
-  item,
-  name,
-  catLabel,
-  priceLabel,
-}: {
-  item: Item;
-  name: string;
-  catLabel: string;
-  priceLabel: string;
-}) {
+export function MenuItem({ item, name, lang }: { item: Item; name: string; lang: Lang }) {
+  const size = item.size == null ? "" : new Intl.NumberFormat(lang === "sr" ? "sr-Latn" : lang, { maximumFractionDigits: 2 }).format(item.size) + " l";
   return (
-    <div className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b border-ivory/20 py-3.5 transition-colors duration-200 hover:border-primary/60 md:gap-x-6 md:py-4">
-      <div className="min-w-0">
-        <span className="block break-words font-display text-base font-semibold leading-snug tracking-tight md:text-xl">
-          {name}
-        </span>
-        <span className="mt-1 block text-xs leading-tight text-ivory/55">{catLabel}</span>
+    <div className="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 border-b border-ivory/15 py-3 transition-colors duration-200 hover:border-primary/60 md:py-3.5">
+      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-0.5">
+        <span className="min-w-0 break-words font-display text-sm font-semibold leading-snug md:text-base">{name}</span>
+        {size && <span className="whitespace-nowrap text-xs tabular-nums text-ivory/60">{size}</span>}
       </div>
-      <span className={`max-w-[10rem] text-right font-display text-sm leading-snug tabular-nums md:text-base ${item.price != null ? "font-semibold text-ivory" : "text-ivory/60"}`}>
-        {item.price != null ? `${item.price} RSD` : priceLabel}
-      </span>
+      <span className="text-right font-display text-sm font-semibold tabular-nums text-ivory md:text-base">{item.price}</span>
     </div>
   );
 }
