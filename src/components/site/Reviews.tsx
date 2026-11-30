@@ -1,6 +1,6 @@
 import { useLang } from "@/i18n/LangContext";
 import { business } from "@/data/business";
-import { onlineReviewsSource, reviewThemes } from "@/data/reviews";
+import { publicReviews, reviewThemes, reviewThemesSource } from "@/data/reviews";
 import { Magnetic, Reveal, SectionHead, btn } from "./ui";
 
 export function Reviews() {
@@ -32,36 +32,32 @@ export function Reviews() {
             <ul className="mt-6 border-t border-border">
               {reviewThemes.map((k, i) => (
                 <Reveal key={k} delay={i * 0.07}>
-                  <li className="flex items-baseline gap-6 border-b border-border py-5">
+                  <li className="flex items-baseline gap-4 border-b border-border py-3.5">
                     <span className="kicker text-muted-foreground">0{i + 1}</span>
-                    <span className="text-3xl italic md:text-5xl">“{t.reviews.themes[k]}”</span>
+                    <span className="font-display text-xl font-medium tracking-tight md:text-2xl">{t.reviews.themes[k]}</span>
                   </li>
                 </Reveal>
               ))}
             </ul>
             <p className="mt-4 text-sm text-muted-foreground">
-              {r.source} rating · review themes via Restaurant Guru · {r.checked}
+              {r.source} · {r.checked} · <a href={reviewThemesSource} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">Restaurant Guru</a>
             </p>
-            <div className="mt-14">
+            <div className="mt-10">
               <p className="kicker text-muted-foreground">{t.reviews.online}</p>
-              <div className="mt-5 grid gap-4 md:grid-cols-3">
-                {t.reviews.quotes.map((quote) => (
-                  <blockquote
-                    key={quote}
-                    className="border border-border p-5 text-lg italic leading-snug"
-                  >
-                    “{quote}”
-                  </blockquote>
+              <div className="mt-4 divide-y divide-border border-y border-border">
+                {publicReviews.map(review => (
+                  <figure key={review.author} className="py-4">
+                    <blockquote lang={review.language} className="font-display text-lg font-medium leading-snug tracking-tight">
+                      “{review.text}”
+                    </blockquote>
+                    <figcaption className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-display text-xs text-muted-foreground">
+                      <span>{review.author}</span>
+                      {"date" in review && <time dateTime={review.date}>{review.date}</time>}
+                      <a href={review.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{review.source}</a>
+                    </figcaption>
+                  </figure>
                 ))}
               </div>
-              <a
-                href={onlineReviewsSource}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-block text-xs uppercase tracking-[0.12em] text-muted-foreground underline underline-offset-4"
-              >
-                {t.reviews.sourceLabel}
-              </a>
             </div>
           </div>
         </div>

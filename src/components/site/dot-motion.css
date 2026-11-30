@@ -138,3 +138,32 @@
 :root[data-theme="chalk"] .dot-drink-art [stroke="#f0e5c9"],
 :root[data-theme="chalk"] .dot-drink-art [stroke="#f5e6c6"] { stroke: oklch(0.42 0.035 65); }
 :root[data-theme="chalk"] .dot-drink-art .dot-steam-once { stroke: oklch(0.50 0.045 65); }
+
+/* Shot glass: finite lift, liquid inertia, and soft landing. No offscreen loop. */
+.dot-shot-glass { transform-origin: 120px 110px; animation: dot-shot-lift 2.15s cubic-bezier(.25,.7,.25,1) both; }
+.dot-shot-liquid { transform-origin: 120px 116px; animation: dot-shot-slosh 2.15s ease-in-out both; }
+.dot-shot-shadow { transform-origin: 120px 145px; animation: dot-shot-shadow 2.15s ease-in-out both; }
+@keyframes dot-shot-lift {
+  0%, 12% { transform: translateY(0) rotate(0); }
+  35% { transform: translateY(-30px) rotate(-8deg); }
+  52% { transform: translateY(-36px) rotate(12deg); }
+  68% { transform: translateY(-33px) rotate(0); }
+  86% { transform: translateY(2px) rotate(-1deg); }
+  94% { transform: translateY(-3px) rotate(0); }
+  100% { transform: translateY(0) rotate(0); }
+}
+@keyframes dot-shot-slosh {
+  0%,12% { transform: rotate(0); opacity: 1; }
+  30% { transform: rotate(13deg) translateY(2px); opacity: 1; }
+  43% { transform: rotate(-10deg) translateY(-3px); opacity: 1; }
+  56% { transform: rotate(-17deg) translateY(2px); opacity: 1; }
+  69%,100% { transform: rotate(0) translateY(38px); opacity: 0; }
+}
+@keyframes dot-shot-shadow {
+  0%,100% { transform: scale(1); opacity:.25; }
+  40%,65% { transform: scale(.72); opacity:.12; }
+  86% { transform: scale(1.05); opacity:.3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-shot-glass, .dot-shot-liquid, .dot-shot-shadow { animation: none !important; }
+}

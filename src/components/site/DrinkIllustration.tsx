@@ -1,7 +1,9 @@
-export type IllustrationCategory = "coffee" | "beer" | "cocktails" | "wine" | "soft";
+import { useId } from "react";
+
+export type IllustrationCategory = "coffee" | "beer" | "cocktails" | "wine" | "soft" | "spirits";
 
 const palette: Record<IllustrationCategory, string> = {
-  coffee: "#c18a5f", beer: "#e8b94f", cocktails: "#d76671", wine: "#a64d70", soft: "#c6d978",
+  coffee: "#c18a5f", beer: "#e8b94f", cocktails: "#d76671", wine: "#a64d70", soft: "#c6d978", spirits: "#c18a5f",
 };
 
 function Coffee() {
@@ -85,6 +87,25 @@ function Soft() {
   </g>;
 }
 
+function ShotGlass() {
+  const clip = useId();
+  return <g>
+    <defs><clipPath id={clip}><path d="M92 78 L148 78 L141 129 Q140 133 135 133 H105 Q100 133 99 129 Z"/></clipPath></defs>
+    <ellipse className="dot-shot-shadow" cx="120" cy="145" rx="37" ry="5" fill="#101a16" opacity=".25"/>
+    <g className="dot-shot-glass">
+      <path d="M88 75 L152 75 L144 134 Q143 140 136 140 H104 Q97 140 96 134 Z" fill="#f0e5c9" fillOpacity=".09" stroke="#f0e5c9" strokeWidth="2.2" strokeLinejoin="round"/>
+      <g clipPath={`url(#${clip})`}>
+        <g className="dot-shot-liquid">
+          <path d="M78 105 Q101 99 120 104 T162 104 V145 H78Z" fill="#c68d48" opacity=".86"/>
+          <path d="M78 105 Q101 99 120 104 T162 104" stroke="#f0ce8f" strokeWidth="1.5" fill="none"/>
+        </g>
+      </g>
+      <ellipse cx="120" cy="75" rx="32" ry="5" fill="#f0e5c9" fillOpacity=".07" stroke="#f0e5c9" strokeWidth="1.5"/>
+      <path d="M96 86 L102 124 M143 86 L139 116 M104 134 H136" fill="none" stroke="#f0e5c9" opacity=".55" strokeWidth="1.6" strokeLinecap="round"/>
+    </g>
+  </g>;
+}
+
 function MenuCard() {
   return <g className="dot-cup-slide" stroke="#78563b" strokeWidth="2.5">
     <path d="M76 17h88v125H76Z" fill="#f0e5c9"/>
@@ -106,7 +127,7 @@ export function DrinkIllustration({ category, label, variant }: {
         <span className="size-2 shrink-0 rounded-full" style={{backgroundColor:palette[category]}} aria-hidden="true"/>
       </div>
       <svg viewBox="0 0 240 166" className="dot-drink-art mx-auto mt-2 h-auto w-full max-w-[260px]" aria-hidden="true">
-        {variant === "menu" ? <MenuCard/> : category === "coffee" ? <Coffee/> : category === "soft" ? <Soft/> : <Clink kind={category}/>}
+        {variant === "menu" ? <MenuCard/> : category === "coffee" ? <Coffee/> : category === "soft" ? <Soft/> : category === "spirits" ? <ShotGlass/> : <Clink kind={category}/>}
       </svg>
     </div>
   );

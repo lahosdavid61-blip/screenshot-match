@@ -10,7 +10,7 @@ import { DrinkIllustration, type IllustrationCategory } from "./DrinkIllustratio
 
 const illustrationMap: Record<MenuCategory, IllustrationCategory> = {
   coffee: "coffee", tea: "coffee", soft: "soft", fresh: "soft",
-  wine: "wine", beer: "beer", spirits: "cocktails",
+  wine: "wine", beer: "beer", spirits: "spirits",
 };
 const normalize = (value: string) =>
   value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase().trim();
@@ -30,6 +30,14 @@ export function Menu() {
         (!q || normalize(t.menu.items[item.id]).includes(q) || normalize(t.menu.cats[category]).includes(q))),
     })).filter(group => group.items.length > 0);
   }, [cat, query, t]);
+  // Keep categories intact and balance the two independent columns by their row counts.
+  const multi = cat === "all" || Boolean(query.trim());
+  const split = groups.length < 2 ? groups.length : groups.slice(1).reduce((best, _, i) => {
+    const weight = (g: typeof groups) => g.reduce((sum, x) => sum + x.items.length + 2, 0);
+    const diff = (n: number) => Math.abs(weight(groups.slice(0, n)) - weight(groups.slice(n)));
+    return diff(i + 1) < diff(best) ? i + 1 : best;
+  }, 1);
+  const columns = multi && groups.length > 1 ? [groups.slice(0, split), groups.slice(split)] : [groups];
   const active = cat === "all" || query.trim() ? (groups[0]?.category ?? "coffee") : cat;
   return (
     <section id="menu" className="bg-secondary px-5 py-16 text-secondary-foreground md:px-10 md:py-24">
@@ -61,9 +69,11 @@ export function Menu() {
                 <DrinkIllustration category={illustrationMap[active]} label={t.menu.cats[active]} />
               </motion.div>
             )}
-            <div aria-live="polite" className={`min-w-0 ${cat === "all" || query.trim() ? "grid gap-x-12 gap-y-7 md:grid-cols-2" : ""}`}>
-              <AnimatePresence initial={false} mode="popLayout">
-                {groups.map(group => (
+            <div aria-live="polite" className={`min-w-0 ${columns.length > 1 ? "grid items-start gap-x-10 gap-y-6 md:grid-cols-2 lg:gap-x-16" : ""}`}>
+              {columns.map((column, index) => (
+                <div key={index} className="min-w-0 space-y-6 md:space-y-8">
+                  <AnimatePresence initial={false}>
+                {column.map(group => (
                   <motion.div key={group.category} layout={!reduce} initial={reduce ? false : { opacity: 0, y: 8 }}
                     animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                     transition={{ duration: reduce ? 0 : 0.25, ease: EASE }} className="min-w-0">
@@ -78,7 +88,9 @@ export function Menu() {
                     </ul>
                   </motion.div>
                 ))}
-              </AnimatePresence>
+                  </AnimatePresence>
+                </div>
+              ))}
               {groups.length === 0 && <p className="py-6 text-sm text-ivory/70">{t.menu.empty}</p>}
             </div>
           </div>
