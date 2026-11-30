@@ -1,9 +1,9 @@
 import { useId } from "react";
 
-export type IllustrationCategory = "coffee" | "beer" | "cocktails" | "wine" | "soft" | "spirits";
+export type IllustrationCategory = "coffee" | "beer" | "cocktails" | "wine" | "soft" | "spirits" | "fresh";
 
 const palette: Record<IllustrationCategory, string> = {
-  coffee: "#c18a5f", beer: "#e8b94f", cocktails: "#d76671", wine: "#a64d70", soft: "#c6d978", spirits: "#c18a5f",
+  coffee: "#c18a5f", beer: "#e8b94f", cocktails: "#d76671", wine: "#a64d70", soft: "#c6d978", spirits: "#c18a5f", fresh: "#e69a39",
 };
 
 function Coffee() {
@@ -106,6 +106,71 @@ function ShotGlass() {
   </g>;
 }
 
+function FreshJuice() {
+  const clip = useId();
+  const juiceGradient = useId();
+  return (
+    <g className="dot-fresh-scene">
+      <defs>
+        <clipPath id={clip}>
+          <path d="M87 68 H153 L146 133 Q145 140 138 140 H102 Q95 140 94 133 Z"/>
+        </clipPath>
+        <linearGradient id={juiceGradient} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffc05d"/>
+          <stop offset=".6" stopColor="#f09a2f"/>
+          <stop offset="1" stopColor="#d97a20"/>
+        </linearGradient>
+      </defs>
+      <ellipse cx="120" cy="149" rx="49" ry="6" fill="#101a16" opacity=".22"/>
+      <g className="dot-fresh-glass">
+        <path d="M83 65 H157 L150 134 Q149 143 140 143 H100 Q91 143 90 134 Z"
+          fill="#f0e5c9" fillOpacity=".08" stroke="#f0e5c9" strokeWidth="2.2" strokeLinejoin="round"/>
+        <g clipPath={`url(#${clip})`}>
+          <g className="dot-fresh-fill">
+            <path d="M75 81 Q97 77 120 81 T165 81 V151 H75Z" fill={`url(#${juiceGradient})`}/>
+            <path d="M75 81 Q97 77 120 81 T165 81" stroke="#ffda94" strokeWidth="1.7" fill="none"/>
+            <g fill="#ffe4ac" opacity=".48">
+              <circle cx="105" cy="91" r="1.4"/><circle cx="132" cy="97" r="1.1"/>
+              <circle cx="114" cy="115" r="1.2"/><circle cx="140" cy="126" r="1"/>
+            </g>
+          </g>
+        </g>
+        <g className="dot-fresh-stream" fill="none" strokeLinecap="round">
+          <path d="M119 48 C116 61 123 68 120 82 L120 128" stroke="#f5a336" strokeWidth="4.5"/>
+          <path d="M120 49 C118 62 124 69 121 82 L121 128" stroke="#ffd18a" strokeWidth="1.1"/>
+        </g>
+        <g className="dot-fresh-drop" fill="#ffba54">
+          <ellipse cx="110" cy="60" rx="1.6" ry="3"/>
+          <ellipse cx="130" cy="72" rx="1.3" ry="2.4"/>
+        </g>
+        <g className="dot-fresh-straw">
+          <path d="M144 30 L118 131" stroke="#151515" strokeWidth="4.7" strokeLinecap="round"/>
+          <path d="M145 31 L119 130" stroke="#53504b" strokeWidth=".8" strokeLinecap="round"/>
+        </g>
+        <ellipse cx="120" cy="65" rx="37" ry="5.3" fill="none" stroke="#f0e5c9" strokeWidth="1.6"/>
+        <path d="M92 76 L98 127 M148 77 L144 119 M102 138 H138"
+          stroke="#f0e5c9" strokeWidth="1.8" opacity=".5" fill="none" strokeLinecap="round"/>
+      </g>
+      <g className="dot-fresh-orange">
+        <g className="dot-fresh-press">
+          <path d="M91 34 C92 8 148 8 149 34 L148 40 Q120 53 92 40Z"
+            fill="#e58b25" stroke="#f6b553" strokeWidth="1.7"/>
+          <path d="M91 34 Q120 22 149 34 Q148 49 120 50 Q92 49 91 34Z"
+            fill="#ffcb72" stroke="#f5ad41" strokeWidth="1.3"/>
+          <path d="M98 35 Q120 27 142 35 Q141 44 120 46 Q99 44 98 35Z"
+            fill="#f49b36"/>
+          <path d="M120 35 L120 45 M120 35 L101 38 M120 35 L108 43 M120 35 L132 43 M120 35 L139 38 M120 35 L120 30"
+            fill="none" stroke="#ffdf9b" strokeWidth="1.2" strokeLinecap="round"/>
+          <g fill="#bc671b" opacity=".35">
+            <circle cx="104" cy="23" r=".9"/><circle cx="113" cy="17" r=".9"/>
+            <circle cx="128" cy="19" r=".8"/><circle cx="137" cy="25" r=".9"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  );
+}
+
 function MenuCard() {
   return <g className="dot-cup-slide" stroke="#78563b" strokeWidth="2.5">
     <path d="M76 17h88v125H76Z" fill="#f0e5c9"/>
@@ -127,7 +192,7 @@ export function DrinkIllustration({ category, label, variant }: {
         <span className="size-2 shrink-0 rounded-full" style={{backgroundColor:palette[category]}} aria-hidden="true"/>
       </div>
       <svg viewBox="0 0 240 166" className="dot-drink-art mx-auto mt-2 h-auto w-full max-w-[260px]" aria-hidden="true">
-        {variant === "menu" ? <MenuCard/> : category === "coffee" ? <Coffee/> : category === "soft" ? <Soft/> : category === "spirits" ? <ShotGlass/> : <Clink kind={category}/>}
+        {variant === "menu" ? <MenuCard/> : category === "coffee" ? <Coffee/> : category === "soft" ? <Soft/> : category === "spirits" ? <ShotGlass/> : category === "fresh" ? <FreshJuice/> : <Clink kind={category}/>}
       </svg>
     </div>
   );

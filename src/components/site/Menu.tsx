@@ -9,7 +9,7 @@ import { MenuItem } from "./MenuItem";
 import { DrinkIllustration, type IllustrationCategory } from "./DrinkIllustration";
 
 const illustrationMap: Record<MenuCategory, IllustrationCategory> = {
-  coffee: "coffee", tea: "coffee", soft: "soft", fresh: "soft",
+  coffee: "coffee", tea: "coffee", soft: "soft", fresh: "fresh",
   wine: "wine", beer: "beer", spirits: "spirits",
 };
 const normalize = (value: string) =>
