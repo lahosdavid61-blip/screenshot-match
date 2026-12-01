@@ -333,3 +333,16 @@ main[id], section[id], #hours { scroll-margin-top: 6rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* A translucent, theme-independent photo viewer; the photo itself stays sharp. */
+.dot-photo-overlay {
+  background: oklch(0.11 0.015 160 / 76%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .dot-photo-overlay { background: oklch(0.11 0.015 160 / 94%); }
+}
+.dot-photo-overlay :focus-visible { outline-color: white; }

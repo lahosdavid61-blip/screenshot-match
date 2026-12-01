@@ -1,4 +1,5 @@
 import { useEffect, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLang } from "@/i18n/LangContext";
 import { gallery } from "@/data/gallery";
@@ -50,7 +51,8 @@ export function Lightbox({
   }, [open, go, onChange]);
 
   const shot = index !== null ? gallery[index] : undefined;
-  return (
+  if (typeof document === "undefined") return null;
+  return createPortal(
     <AnimatePresence>
       {shot && (
         <motion.div
@@ -58,7 +60,7 @@ export function Lightbox({
           role="dialog"
           aria-modal="true"
           aria-label={t.gallery.shots[shot.key]}
-          className="fixed inset-0 z-50 flex flex-col bg-secondary p-4 text-secondary-foreground md:p-8"
+          className="dot-photo-overlay fixed inset-0 z-[70] flex h-dvh flex-col overflow-hidden p-4 text-white md:p-8"
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: reduce ? 1 : 0 }}
@@ -68,7 +70,7 @@ export function Lightbox({
             if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
           }}
         >
-          <div className="flex items-center justify-between">
+          <div className="flex shrink-0 items-center justify-between">
             <span className="kicker">
               {String(index! + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
             </span>
@@ -76,10 +78,10 @@ export function Lightbox({
               {t.gallery.close} ✕
             </button>
           </div>
-          <div className="relative my-6 flex-1 text-foreground">
+          <div className="relative my-4 min-h-0 flex-1 md:my-6">
             <motion.div
               key={shot.id}
-              className="h-full"
+              className="flex h-full min-h-0 items-center justify-center"
               initial={reduce ? false : { opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: reduce ? 0 : 0.25 }}
@@ -87,11 +89,11 @@ export function Lightbox({
               <img
                 src={shot.src}
                 alt={t.gallery.shots[shot.key]}
-                className="h-full w-full object-contain"
+                className="max-h-full max-w-full object-contain"
               />
             </motion.div>
           </div>
-          <div className="flex justify-between">
+          <div className="flex shrink-0 justify-between">
             <button type="button" onClick={() => go(-1)} className="kicker min-h-11 min-w-11 p-2">
               ← {t.gallery.prev}
             </button>
@@ -101,6 +103,7 @@ export function Lightbox({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

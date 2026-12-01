@@ -12,7 +12,7 @@ export function About() {
         <SectionHead num="01" kicker={t.about.kicker} title={t.about.title} />
         <div className="mt-16 grid grid-cols-12 gap-6 md:mt-24">
           <motion.div
-            className="group col-span-12 aspect-[4/5] md:col-span-6 md:col-start-2"
+            className="group col-span-12 h-[calc(100svh-7rem)] min-h-72 overflow-hidden md:col-span-6 md:col-start-2 md:h-auto md:min-h-0 md:aspect-[4/5]"
             initial={reduce ? false : { clipPath: "circle(0% at 50% 50%)" }}
             whileInView={{ clipPath: "circle(75% at 50% 50%)" }}
             viewport={{ once: true, margin: "-15%" }}
