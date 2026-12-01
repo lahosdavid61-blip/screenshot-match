@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Palette } from "lucide-react";
 import { useLang } from "@/i18n/LangContext";
+import { readConsent, rememberPreference } from "@/lib/consent";
 
 export type ThemeMode = "emerald" | "noir" | "chalk";
 
@@ -13,7 +14,7 @@ export function ThemeSwitcher() {
 
   useEffect(() => {
     let saved: ThemeMode | null = null;
-    try { saved = window.localStorage.getItem("dot-theme") as ThemeMode | null; } catch { /* Storage unavailable. */ }
+    try { saved = readConsent() === "accepted" ? window.localStorage.getItem("dot-theme") as ThemeMode | null : null; } catch { /* Storage unavailable. */ }
     const next = saved && modes.includes(saved) ? saved : "emerald";
     setTheme(next);
     document.documentElement.dataset["theme"] = next;
@@ -22,7 +23,7 @@ export function ThemeSwitcher() {
   const choose = (next: ThemeMode) => {
     setTheme(next);
     document.documentElement.dataset["theme"] = next;
-    try { window.localStorage.setItem("dot-theme", next); } catch { /* Keep the in-memory choice. */ }
+    rememberPreference("dot-theme", next);
     setOpen(false);
   };
 

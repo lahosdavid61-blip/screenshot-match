@@ -3,13 +3,15 @@ import { legalCopy, legalLinks, type LegalKey } from "@/i18n/legal";
 import { business } from "@/data/business";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
+import { CookieConsent } from "./CookieConsent";
+import { openConsentSettings } from "@/lib/consent";
 
 export function LegalPage({ page }: { page: LegalKey }) {
   return <LangProvider><LegalContent page={page} /></LangProvider>;
 }
 
 function LegalContent({ page }: { page: LegalKey }) {
-  const { lang } = useLang();
+  const { lang, t } = useLang();
   const copy = legalCopy[lang];
   const content = copy.pages[page];
   return (
@@ -41,7 +43,9 @@ function LegalContent({ page }: { page: LegalKey }) {
       </main>
       <nav aria-label={copy.navigation} className="mx-auto flex max-w-4xl flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4">
         {legalLinks.map(link => <a key={link.key} href={link.href} aria-current={page === link.key ? "page" : undefined} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">{copy.pages[link.key].title}</a>)}
+        <button type="button" onClick={openConsentSettings} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">{t.consent.settings}</button>
       </nav>
+      <CookieConsent />
     </div>
   );
 }

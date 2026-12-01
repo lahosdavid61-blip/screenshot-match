@@ -4,6 +4,7 @@ import { business } from "@/data/business";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { EASE } from "./ui";
 import { legalLinks, legalCopy } from "@/i18n/legal";
+import { openConsentSettings } from "@/lib/consent";
 
 export function Footer() {
   const { t, lang } = useLang();
@@ -61,6 +62,7 @@ export function Footer() {
         </p>
         <nav aria-label={legalCopy[lang].navigation} className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           {legalLinks.map(({ key, href }) => <a key={key} href={href} className="inline-flex min-h-11 items-center underline underline-offset-4">{legalCopy[lang].pages[key].title}</a>)}
+          <button type="button" onClick={openConsentSettings} className="inline-flex min-h-11 items-center underline underline-offset-4">{t.consent.settings}</button>
         </nav>
         <p className="mt-4 text-xs text-ivory/85">
           <a

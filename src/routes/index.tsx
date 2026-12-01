@@ -11,6 +11,7 @@ import { Reviews } from "@/components/site/Reviews";
 import { Social } from "@/components/site/Social";
 import { Visit } from "@/components/site/Visit";
 import { Footer } from "@/components/site/Footer";
+import { CookieConsent } from "@/components/site/CookieConsent";
 
 const title = "DOT Concept Bar — kafić i bar u Subotici / Szabadka";
 const description =
@@ -83,6 +84,7 @@ function HomeContent() {
         <Visit />
       </main>
       <Footer />
+      <CookieConsent />
     </>
   );
 }

@@ -3,6 +3,16 @@ export const langs: Lang[] = ["sr", "hu", "en"];
 
 const sr = {
   skipContent: "Pređi na sadržaj",
+  consent: {
+    "title": "Podešavanja kolačića",
+    "body": "Ne koristimo reklamne kolačiće niti analitiku. Uz vašu saglasnost možemo zapamtiti izabrani jezik i izgled sajta na ovom uređaju.",
+    "accept": "Prihvati",
+    "reject": "Samo neophodno",
+    "settings": "Podešavanja kolačića",
+    "policy": "Politika kolačića",
+    "thanks": "Hvala!",
+    "close": "Zatvori"
+  },
   nav: {
     home: "Početna",
     about: "O nama",
@@ -191,6 +201,16 @@ type Dict = typeof sr;
 
 const hu: Dict = {
   skipContent: "Ugrás a tartalomhoz",
+  consent: {
+    "title": "Cookie-beállítások",
+    "body": "Nem használunk reklámcélú cookie-kat vagy analitikát. Hozzájárulásoddal megjegyezhetjük a választott nyelvet és témát ezen az eszközön.",
+    "accept": "Elfogadom",
+    "reject": "Csak a szükségesek",
+    "settings": "Cookie-beállítások",
+    "policy": "Cookie-tájékoztató",
+    "thanks": "Köszönöm!",
+    "close": "Bezárás"
+  },
   nav: {
     home: "Kezdőlap",
     about: "Rólunk",
@@ -378,6 +398,16 @@ const hu: Dict = {
 
 const en: Dict = {
   skipContent: "Skip to content",
+  consent: {
+    "title": "Cookie preferences",
+    "body": "We do not use advertising cookies or analytics. With your consent, we can remember your chosen language and theme on this device.",
+    "accept": "Accept",
+    "reject": "Necessary only",
+    "settings": "Cookie preferences",
+    "policy": "Cookie policy",
+    "thanks": "Thank you!",
+    "close": "Close"
+  },
   nav: {
     home: "Home",
     about: "About",

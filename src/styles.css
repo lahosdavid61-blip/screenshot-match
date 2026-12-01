@@ -346,3 +346,60 @@ main[id], section[id], #hours { scroll-margin-top: 6rem; }
   .dot-photo-overlay { background: oklch(0.11 0.015 160 / 94%); }
 }
 .dot-photo-overlay :focus-visible { outline-color: white; }
+
+/* Consent is non-modal, equally actionable, and above the mobile quick links. */
+.dot-consent-panel, .dot-consent-thanks {
+  position: fixed;
+  z-index: 45;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(25rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  box-sizing: border-box;
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  animation: dot-consent-in .24s var(--ease-dot) both;
+}
+.dot-consent-action {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: .625rem .5rem;
+  border: 1px solid var(--foreground);
+  color: var(--foreground);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  transition: background-color .2s, color .2s;
+}
+.dot-consent-action:hover, .dot-consent-action:focus-visible {
+  background: var(--foreground);
+  color: var(--background);
+}
+.dot-consent-thanks { width: min(18rem, calc(100% - 2rem)); text-align: center; }
+.dot-latte-art { width: 9rem; height: auto; margin: 0 auto .5rem; display: block; }
+.dot-latte-heart { transform-origin: 69px 61px; animation: dot-latte-pour 1.25s var(--ease-dot) .12s both; }
+.dot-latte-stem { stroke-dasharray: 40; stroke-dashoffset: 0; animation: dot-latte-draw .38s ease .95s both; }
+@keyframes dot-latte-pour {
+  0% { transform: scale(.08); opacity: 0; }
+  18% { opacity: 1; }
+  62% { transform: scale(.87, 1.03); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes dot-latte-draw { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+@keyframes dot-consent-in { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@media (max-width: 767px) {
+  .dot-consent-panel, .dot-consent-thanks {
+    left: max(.75rem, env(safe-area-inset-left));
+    right: max(.75rem, env(safe-area-inset-right));
+    bottom: calc(4rem + env(safe-area-inset-bottom));
+    width: auto;
+    padding: 1rem;
+  }
+  .dot-consent-thanks { left: auto; width: min(16rem, calc(100% - 1.5rem)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-consent-panel, .dot-consent-thanks, .dot-latte-heart, .dot-latte-stem { animation: none !important; }
+}

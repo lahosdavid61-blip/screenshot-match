@@ -5,9 +5,10 @@ export const HOME_FADE_MS = 200;
 export const loadingBootstrap = `(function () {
   var root = document.documentElement;
   try {
-    var theme = localStorage.getItem("dot-theme");
+    var allowPreferences = document.cookie.split(";").some(function (part) { return part.trim() === "dot_consent_v1=accepted"; });
+    var theme = allowPreferences ? localStorage.getItem("dot-theme") : null;
     if (theme === "emerald" || theme === "noir" || theme === "chalk") root.setAttribute("data-theme", theme);
-    var lang = localStorage.getItem("dot-lang");
+    var lang = allowPreferences ? localStorage.getItem("dot-lang") : null;
     if (lang === "sr" || lang === "hu" || lang === "en") root.setAttribute("data-dot-loading-lang", lang);
   } catch (_) {}
   if (root.hasAttribute("data-dot-boot")) return;
