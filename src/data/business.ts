@@ -16,6 +16,5 @@ export const business = {
     "https://www.google.com/maps/search/?api=1&query=DOT+Concept+Bar+Age+Mamu%C5%BEi%C4%87a+2+Subotica",
   mapEmbed:
     "https://www.openstreetmap.org/export/embed.html?bbox=19.6611%2C46.0968%2C19.6691%2C46.1008&layer=mapnik&marker=46.0988554%2C19.6651161",
-  rating: { value: 4.8, count: 206, source: "Google Maps", checked: "2026-11-26" },
   amenities: ["wifi"] as const,
 } as const;

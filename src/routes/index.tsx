@@ -14,7 +14,7 @@ import { Footer } from "@/components/site/Footer";
 
 const title = "DOT Concept Bar — kafić i bar u Subotici / Szabadka";
 const description =
-  "DOT Concept Bar, Age Mamužića 2, Subotica. Kafa, točeno pivo, kokteli i vino u centru grada. Szabadka kávézó és bár.";
+  "DOT Concept Bar, Age Mamužića 2, Subotica. Meni, kontakt i lokacija u centru grada. Szabadka kávézó és bár.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -50,11 +50,6 @@ export const Route = createFileRoute("/")({
           email: business.email,
           sameAs: [business.instagram],
           priceRange: "RSD",
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: business.rating.value,
-            reviewCount: business.rating.count,
-          },
         }),
       },
     ],

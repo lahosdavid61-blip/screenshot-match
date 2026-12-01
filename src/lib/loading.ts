@@ -13,7 +13,17 @@ export const loadingBootstrap = `(function () {
     }
   } catch (_) {}
   if (root.getAttribute("data-dot-boot") === "ready") return;
-  root.setAttribute("data-dot-boot", "waiting");
+  var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+  var reload = nav && nav.type === "reload";
+  if (reload) {
+    root.setAttribute("data-dot-reload", "true");
+    if (location.pathname === "/") {
+      history.scrollRestoration = "manual";
+      if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+      window.scrollTo(0, 0);
+    }
+  }
+  root.setAttribute("data-dot-boot", reload ? "loading" : "waiting");
   function dismiss() {
     root.setAttribute("data-dot-boot", "ready");
     document.removeEventListener("focusin", dismiss);
@@ -21,7 +31,7 @@ export const loadingBootstrap = `(function () {
   }
   document.addEventListener("focusin", dismiss, { once: true });
   document.addEventListener("pointerdown", dismiss, { once: true });
-  setTimeout(function () {
+  if (!reload) setTimeout(function () {
     if (root.getAttribute("data-dot-boot") === "waiting") {
       root.setAttribute("data-dot-boot", "loading");
     }
@@ -30,5 +40,11 @@ export const loadingBootstrap = `(function () {
 })();`;
 
 export function finishInitialLoading() {
-  document.documentElement.setAttribute("data-dot-boot", "ready");
+  const root = document.documentElement;
+  if (root.getAttribute("data-dot-boot") === "ready") return;
+  const reload = root.getAttribute("data-dot-reload") === "true";
+  if (reload && window.location.pathname === "/") window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  const finish = () => root.setAttribute("data-dot-boot", "ready");
+  if (reload && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setTimeout(finish, 450);
+  else finish();
 }

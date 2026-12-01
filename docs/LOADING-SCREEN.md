@@ -52,3 +52,7 @@ extra artwork appears. The loader must never block usable server-rendered conten
 
 Only general motion and restraint principles are used; no third-party code or
 visual assets have been copied.
+
+## Refresh behavior
+
+On reload the original logo appears immediately with a brief 450 ms hold after hydration, except with reduced motion. Home reload clears the section hash and scrolls to the top. Legal pages retain their address for direct access. Fast ordinary visits retain the 180 ms threshold and the five-second fail-open guard.

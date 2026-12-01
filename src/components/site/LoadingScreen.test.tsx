@@ -15,11 +15,14 @@ describe("DOT loading screen", () => {
     document.documentElement.removeAttribute("data-dot-boot");
     document.documentElement.removeAttribute("data-dot-loading-lang");
     document.documentElement.removeAttribute("data-theme");
+    document.documentElement.removeAttribute("data-dot-reload");
+    vi.stubGlobal("performance", { getEntriesByType: () => [{ type: "navigate" }] });
   });
 
   afterEach(() => {
     vi.runAllTimers();
     vi.useRealTimers();
+    vi.unstubAllGlobals();
     cleanup();
   });
 
@@ -27,6 +30,17 @@ describe("DOT loading screen", () => {
     localStorage.setItem("dot-theme", theme);
     start();
     expect(document.documentElement).toHaveAttribute("data-theme", theme);
+  });
+
+  it("replays the logo on reload and clears the home hash", () => {
+    vi.stubGlobal("performance", { getEntriesByType: () => [{ type: "reload" }] });
+    window.history.replaceState(null, "", "/#menu");
+    start();
+    expect(document.documentElement).toHaveAttribute("data-dot-boot", "loading");
+    expect(window.location.hash).toBe("");
+    finishInitialLoading();
+    vi.advanceTimersByTime(450);
+    expect(document.documentElement).toHaveAttribute("data-dot-boot", "ready");
   });
 
   it("does not show the loader for fast initialization", () => {
