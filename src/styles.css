@@ -600,3 +600,39 @@ main[id], section[id], #hours { scroll-margin-top: 6rem; }
   .dot-consent-action, .dot-consent-icon, .dot-consent-launcher, .dot-consent-track, .dot-consent-thumb { transition: none !important; }
   .dot-consent-action:hover, .dot-consent-icon:hover, .dot-consent-launcher:hover { transform: none; }
 }
+
+/* Keep the cookie settings within the mobile quick-action bar instead of
+   floating over venue content. The standalone launcher remains on legal pages. */
+@media (max-width: 767px) {
+  .dot-mobile-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) 3rem;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dot-mobile-action, .dot-mobile-cookie {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 3.5rem;
+    text-align: center;
+  }
+  .dot-mobile-action {
+    padding: .375rem .25rem;
+    font-size: .6875rem;
+    letter-spacing: .06em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  .dot-mobile-cookie {
+    color: var(--foreground);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dot-mobile-cookie:focus-visible, .dot-mobile-action:focus-visible {
+    outline-offset: -3px;
+  }
+  body:has(.dot-mobile-actions) .dot-consent-launcher { display: none; }
+  body:has(.dot-consent-panel) .dot-mobile-cookie { visibility: hidden; }
+}

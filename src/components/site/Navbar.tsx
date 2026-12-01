@@ -5,6 +5,8 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
 import { EASE } from "./ui";
 import { business } from "@/data/business";
+import { SlidersHorizontal } from "lucide-react";
+import { openConsentSettings } from "@/lib/consent";
 
 const ids = ["home", "about", "menu", "gallery", "events", "reviews", "visit"] as const;
 
@@ -151,21 +153,31 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-border bg-background/95 backdrop-blur-sm md:hidden">
-        <a href="#menu" className="kicker border-r border-border px-2 py-4 text-center">
+      <div className="dot-mobile-actions fixed inset-x-0 bottom-0 z-30 grid border-t border-border bg-background/95 backdrop-blur-sm md:hidden">
+        <a href="#menu" className="dot-mobile-action kicker border-r border-border">
           {t.nav.menu}
         </a>
         <a
           href={business.directions}
           target="_blank"
           rel="noopener noreferrer"
-          className="kicker border-r border-border px-2 py-4 text-center"
+          className="dot-mobile-action kicker border-r border-border"
         >
           {t.visit.dir}
         </a>
-        <a href={business.phoneHref} className="kicker px-2 py-4 text-center">
+        <a href={business.phoneHref} className="dot-mobile-action kicker border-r border-border">
           {t.visit.call}
         </a>
+        <button
+          type="button"
+          data-dot-mobile-consent
+          onClick={openConsentSettings}
+          aria-label={t.consent.settings}
+          title={t.consent.settings}
+          className="dot-mobile-cookie"
+        >
+          <SlidersHorizontal className="size-4" aria-hidden="true" />
+        </button>
       </div>
     </>
   );

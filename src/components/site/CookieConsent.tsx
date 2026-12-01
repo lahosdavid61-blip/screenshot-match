@@ -72,7 +72,11 @@ export function CookieConsent() {
     trigger.current = null;
     requestAnimationFrame(() => {
       if (previous?.isConnected) previous.focus({ preventScroll: true });
-      else launcher.current?.focus({ preventScroll: true });
+      else {
+        const mobileTrigger = document.querySelector<HTMLButtonElement>("[data-dot-mobile-consent]");
+        if (mobileTrigger && mobileTrigger.getClientRects().length > 0) mobileTrigger.focus({ preventScroll: true });
+        else launcher.current?.focus({ preventScroll: true });
+      }
     });
   }
 
