@@ -13,7 +13,7 @@ describe("DOT fixed startup screen", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     localStorage.clear();
-    document.cookie = "dot_consent_v1=; Path=/; Max-Age=0";
+    document.cookie = "dot_consent_v2=; Path=/; Max-Age=0";
     window.history.replaceState(null, "", "/");
     for (const attr of ["data-dot-boot", "data-dot-loading-lang", "data-theme", "data-dot-reload", "data-dot-home", "data-dot-clock"]) document.documentElement.removeAttribute(attr);
     vi.stubGlobal("performance", { getEntriesByType: () => [{ type: "navigate" }] });
@@ -23,12 +23,12 @@ describe("DOT fixed startup screen", () => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     cleanup();
-    document.cookie = "dot_consent_v1=; Path=/; Max-Age=0";
+    document.cookie = "dot_consent_v2=; Path=/; Max-Age=0";
     window.history.replaceState(null, "", "/");
   });
 
   it.each(["emerald", "noir", "chalk"])("restores the %s theme", theme => {
-    document.cookie = "dot_consent_v1=accepted; Path=/";
+    document.cookie = "dot_consent_v2=accepted; Path=/";
     localStorage.setItem("dot-theme", theme);
     start();
     expect(document.documentElement).toHaveAttribute("data-theme", theme);

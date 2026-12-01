@@ -5,10 +5,11 @@ export const HOME_FADE_MS = 200;
 export const loadingBootstrap = `(function () {
   var root = document.documentElement;
   try {
-    var allowPreferences = document.cookie.split(";").some(function (part) { return part.trim() === "dot_consent_v1=accepted"; });
-    var theme = allowPreferences ? localStorage.getItem("dot-theme") : null;
+    var consentEntry = document.cookie.split(";").map(function (part) { return part.trim(); }).find(function (part) { return part.indexOf("dot_consent_v2=") === 0; });
+    var choice = consentEntry ? consentEntry.slice("dot_consent_v2=".length) : "";
+    var theme = choice === "accepted" || choice === "theme" ? localStorage.getItem("dot-theme") : null;
     if (theme === "emerald" || theme === "noir" || theme === "chalk") root.setAttribute("data-theme", theme);
-    var lang = allowPreferences ? localStorage.getItem("dot-lang") : null;
+    var lang = choice === "accepted" || choice === "language" ? localStorage.getItem("dot-lang") : null;
     if (lang === "sr" || lang === "hu" || lang === "en") root.setAttribute("data-dot-loading-lang", lang);
   } catch (_) {}
   if (root.hasAttribute("data-dot-boot")) return;

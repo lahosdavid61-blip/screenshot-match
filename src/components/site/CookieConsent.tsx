@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/i18n/LangContext";
 import { useBootReady } from "@/hooks/use-boot-ready";
-import { CONSENT_EVENT, readConsent, saveConsent, rememberPreference, type ConsentChoice } from "@/lib/consent";
+import { CONSENT_EVENT, readConsent, saveConsent, rememberPreference, allowsPreference, choiceFromPreferences, type ConsentChoice } from "@/lib/consent";
 
 function LatteHeart() {
   return (
@@ -23,6 +23,8 @@ export function CookieConsent() {
   const ready = useBootReady();
   const [show, setShow] = useState(false);
   const [thanks, setThanks] = useState(false);
+  const [language, setLanguage] = useState(false);
+  const [appearance, setAppearance] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const trigger = useRef<HTMLElement | null>(null);
   const firstButton = useRef<HTMLButtonElement>(null);
@@ -34,6 +36,9 @@ export function CookieConsent() {
       trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       window.clearTimeout(timer.current);
       setThanks(false);
+      const saved = readConsent();
+      setLanguage(allowsPreference("dot-lang", saved));
+      setAppearance(allowsPreference("dot-theme", saved));
       setShow(true);
       requestAnimationFrame(() => firstButton.current?.focus());
     };
@@ -46,10 +51,8 @@ export function CookieConsent() {
 
   function choose(choice: ConsentChoice) {
     saveConsent(choice);
-    if (choice === "accepted") {
-      rememberPreference("dot-lang", lang);
-      rememberPreference("dot-theme", document.documentElement.dataset.theme ?? "emerald");
-    }
+    if (allowsPreference("dot-lang", choice)) rememberPreference("dot-lang", lang);
+    if (allowsPreference("dot-theme", choice)) rememberPreference("dot-theme", document.documentElement.dataset.theme ?? "emerald");
     setShow(false);
     // Same neutral acknowledgement for either choice, no pressure to opt in.
     setThanks(true);
@@ -66,9 +69,38 @@ export function CookieConsent() {
         <h2 className="font-display text-lg font-bold">{copy.title}</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.body}</p>
         <a href="/cookies" className="mt-2 inline-block text-sm underline underline-offset-4">{copy.policy}</a>
+        <div className="mt-4 border-y border-border py-3">
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm font-semibold">{copy.necessary}</p>
+            <span className="shrink-0 text-xs text-muted-foreground">{copy.always}</span>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{copy.necessaryDetail}</p>
+        </div>
+        <fieldset className="min-w-0">
+          <legend className="sr-only">{copy.options}</legend>
+          <label className="dot-consent-category">
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold">{copy.language}</span>
+              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.languageDetail}</span>
+            </span>
+            <input type="checkbox" role="switch" checked={language} onChange={e => setLanguage(e.target.checked)} className="dot-consent-toggle" />
+          </label>
+          <label className="dot-consent-category">
+            <span className="min-w-0">
+              <span className="block text-sm font-semibold">{copy.appearance}</span>
+              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.appearanceDetail}</span>
+            </span>
+            <input type="checkbox" role="switch" checked={appearance} onChange={e => setAppearance(e.target.checked)} className="dot-consent-toggle" />
+          </label>
+        </fieldset>
+        <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border py-3 text-xs text-muted-foreground">
+          <span>{copy.analytics}: {copy.unused}</span>
+          <span>{copy.marketing}: {copy.unused}</span>
+        </div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           <button ref={firstButton} type="button" onClick={() => choose("necessary")} className="dot-consent-action">{copy.reject}</button>
           <button type="button" onClick={() => choose("accepted")} className="dot-consent-action">{copy.accept}</button>
+          <button type="button" onClick={() => choose(choiceFromPreferences(language, appearance))} className="dot-consent-action col-span-2">{copy.save}</button>
         </div>
       </section>}
       {thanks && <div role="status" aria-live="polite" className="dot-consent-thanks border border-border bg-card text-card-foreground">

@@ -27,7 +27,7 @@ export const legalCopy: Record<Lang, Copy> = {
         { heading: "Primenljivo pravo", text: "Primenjuju se obavezni propisi Republike Srbije. Ništa u ovim uslovima ne isključuje prava koja se po zakonu ne mogu ograničiti." },
       ] },
       cookies: { title: "Politika kolačića", sections: [
-        { heading: "Lokalna podešavanja", text: "Neophodni kolačić dot_consent_v1 pamti samo izbor saglasnosti do 180 dana. Ako prihvatite opcionalna podešavanja, ključevi dot-lang i dot-theme u localStorage pamte jezik i izgled do promene ili brisanja. Odbijanjem se ovi ključevi brišu; sajt ostaje dostupan. Izbor možete promeniti preko podešavanja kolačića u podnožju stranice." },
+        { heading: "Lokalna podešavanja", text: "Neophodni kolačić dot_consent_v2 pamti samo izbor saglasnosti do 180 dana. Jezik i izgled mogu se odobriti nezavisno: odgovarajući ključevi dot-lang i dot-theme u localStorage pamte samo odobrenu postavku do promene ili brisanja. Odbijanje ili povlačenje briše odgovarajući ključ; sajt ostaje dostupan. Izbor možete promeniti preko podešavanja kolačića u podnožju stranice." },
         { heading: "Saglasnost i praćenje", text: "Aplikacioni kod ne uključuje aktivne analitičke alate ili reklamne piksele. Podešavanja služe traženim funkcijama. Pre javnog objavljivanja treba proveriti stvarne kolačiće i mrežne zahteve hostinga. Ako se uvede neobavezno skladištenje ili praćenje, potrebna je prethodna saglasnost kada zakon to zahteva, uz jednako lako odbijanje i povlačenje." },
         { heading: "Spoljne usluge", text: "Mape i društvene mreže nisu automatski ugrađene; otvarate ih klikom na spoljnu vezu." },
       ] },
@@ -54,7 +54,7 @@ export const legalCopy: Record<Lang, Copy> = {
         { heading: "Alkalmazandó jog", text: "A Szerb Köztársaság kötelező jogszabályai alkalmazandók. A feltételek nem vonják el a jogszabály alapján nem korlátozható jogokat." },
       ] },
       cookies: { title: "Cookie- és helyi tárolási tájékoztató", sections: [
-        { heading: "Helyi beállítások", text: "A szükséges dot_consent_v1 cookie kizárólag a hozzájárulási választást tárolja legfeljebb 180 napig. Elfogadás esetén a dot-lang és dot-theme localStorage-kulcsok a nyelvet és témát jegyzik meg módosításig vagy törlésig. Elutasításkor ezek törlődnek; az oldal használható marad. A láblécben található cookie-beállításoknál bármikor módosíthatod a választást." },
+        { heading: "Helyi beállítások", text: "A szükséges dot_consent_v2 cookie kizárólag a hozzájárulási választást tárolja legfeljebb 180 napig. A nyelv és a megjelenés egymástól függetlenül engedélyezhető: a dot-lang és dot-theme localStorage-kulcsok csak az engedélyezett beállítást jegyzik meg módosításig vagy törlésig. Elutasításkor vagy visszavonáskor az adott kulcs törlődik; az oldal használható marad. A láblécben található cookie-beállításoknál bármikor módosíthatod a választást." },
         { heading: "Hozzájárulás és követés", text: "Az alkalmazáskódban nincs aktív analitika vagy hirdetési pixel. A beállítások a felhasználó által kért funkciókat szolgálják. Közzététel előtt ellenőrizni kell a tárhely tényleges cookie-jait és hálózati kéréseit. Nem szükséges tárolás vagy követés bevezetésekor, ha a jogszabály előírja, előzetes hozzájárulást kell kérni, egyszerű elutasítási és visszavonási lehetőséggel." },
         { heading: "Külső szolgáltatások", text: "A térképet és közösségi oldalakat nem ágyazzuk be automatikusan; a külső linkre kattintva nyithatók meg." },
       ] },
@@ -81,7 +81,7 @@ export const legalCopy: Record<Lang, Copy> = {
         { heading: "Applicable law", text: "Mandatory laws of the Republic of Serbia apply. Nothing in these terms removes rights that cannot lawfully be restricted." },
       ] },
       cookies: { title: "Cookie and local storage policy", sections: [
-        { heading: "Local preferences", text: "The necessary dot_consent_v1 cookie stores only your consent choice for up to 180 days. If you accept optional preferences, the dot-lang and dot-theme localStorage keys remember language and appearance until changed or cleared. Refusing removes these keys; the site remains usable. You can change your choice at any time using Cookie preferences in the footer." },
+        { heading: "Local preferences", text: "The necessary dot_consent_v2 cookie stores only your consent choice for up to 180 days. Language and appearance can be authorized independently: the dot-lang and dot-theme localStorage keys remember only the permitted preference until changed or cleared. Refusal or withdrawal removes the corresponding key; the site remains usable. You can change your choice at any time using Cookie preferences in the footer." },
         { heading: "Consent and tracking", text: "The application code does not enable advertising pixels or analytics tools. Preferences serve functions requested by the visitor. Actual hosting cookies and network requests must be checked before launch. If optional storage or tracking is introduced, obtain prior consent where legally required and make refusal and withdrawal equally easy." },
         { heading: "External services", text: "Maps and social platforms are not automatically embedded; their websites open when you follow an external link." },
       ] },

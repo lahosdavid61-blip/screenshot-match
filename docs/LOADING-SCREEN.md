@@ -28,3 +28,5 @@ all themes, and reduced motion.
 
 ## Consent integration
 Stored theme and language are restored only after accepting optional preferences. The consent prompt waits until the two-second startup overlay has finished. The startup timing is unchanged.
+
+Language and appearance storage are now separately opted into using dot_consent_v2; the boot script honors each independently. The splash duration is unchanged.
