@@ -12,7 +12,8 @@ export function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("dot-theme") as ThemeMode | null;
+    let saved: ThemeMode | null = null;
+    try { saved = window.localStorage.getItem("dot-theme") as ThemeMode | null; } catch { /* Storage unavailable. */ }
     const next = saved && modes.includes(saved) ? saved : "emerald";
     setTheme(next);
     document.documentElement.dataset["theme"] = next;
@@ -21,7 +22,7 @@ export function ThemeSwitcher() {
   const choose = (next: ThemeMode) => {
     setTheme(next);
     document.documentElement.dataset["theme"] = next;
-    window.localStorage.setItem("dot-theme", next);
+    try { window.localStorage.setItem("dot-theme", next); } catch { /* Keep the in-memory choice. */ }
     setOpen(false);
   };
 
@@ -38,7 +39,7 @@ export function ThemeSwitcher() {
         aria-label={t.theme.label}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex items-center gap-2 rounded-full border border-current/20 px-3 py-2 font-display text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors hover:border-current/50"
+        className="flex items-center gap-2 rounded-full border border-current/20 min-h-11 px-3 py-2 font-display text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:border-current/50"
       >
         <Palette className="size-3.5" aria-hidden />
         <span className="hidden md:inline">{labels[theme]}</span>
@@ -46,9 +47,9 @@ export function ThemeSwitcher() {
       </button>
       {open && (
         <div
-          role="dialog"
+          role="group"
           aria-label={t.theme.label}
-          className="absolute right-0 top-[calc(100%+0.6rem)] z-50 min-w-40 border border-border bg-card p-2 text-card-foreground shadow-2xl"
+          className="absolute right-0 top-[calc(100%+0.6rem)] z-50 min-w-40 border border-border bg-card p-2 text-card-foreground "
         >
           <p className="kicker px-2 pb-2 pt-1 text-muted-foreground">{t.theme.label}</p>
           <div className="grid gap-1">
@@ -58,7 +59,7 @@ export function ThemeSwitcher() {
                 type="button"
                 onClick={() => choose(mode)}
                 aria-pressed={theme === mode}
-                className={`flex items-center gap-3 px-2 py-2 text-left font-display text-xs font-semibold transition-colors ${theme === mode ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
+                className={`flex min-h-11 items-center gap-3 px-2 py-2 text-left font-display text-xs font-semibold transition-colors ${theme === mode ? "bg-primary text-primary-foreground" : "hover:bg-muted"}`}
               >
                 <span
                   className={`size-3 rounded-full border border-current/30 ${mode === "emerald" ? "bg-[#3f9f77]" : mode === "noir" ? "bg-[#090d0c]" : "bg-[#f5f0e3]"}`}

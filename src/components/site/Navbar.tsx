@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLang } from "@/i18n/LangContext";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeSwitcher } from "./ThemeSwitcher";
@@ -12,6 +12,9 @@ export function Navbar() {
   const { t } = useLang();
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+  const trigger = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const on = () => setCompact(window.scrollY > 60);
     on();
@@ -19,10 +22,26 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", on);
   }, []);
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const esc = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
+    if (!open) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => dialog.current?.querySelector<HTMLElement>("button")?.focus());
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+      if (e.key !== "Tab") return;
+      const nodes = Array.from(dialog.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]") ?? []);
+      const first = nodes[0], last = nodes[nodes.length - 1];
+      if (!first || !last) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    window.addEventListener("keydown", key);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("keydown", key);
+      document.body.style.overflow = overflow;
+      trigger.current?.focus({ preventScroll: true });
+    };
   }, [open]);
 
   return (
@@ -60,10 +79,12 @@ export function Navbar() {
             </div>
             <ThemeSwitcher />
             <button
+              ref={trigger}
+              type="button"
               onClick={() => setOpen(true)}
               aria-label={t.menuOpen}
               aria-expanded={open}
-              className="flex flex-col gap-1.5 p-2 lg:hidden"
+              className="flex min-h-11 min-w-11 flex-col items-center justify-center gap-2 p-2 lg:hidden"
             >
               <span className="h-px w-7 bg-foreground" />
               <span className="h-px w-5 self-end bg-foreground" />
@@ -74,13 +95,15 @@ export function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={dialog}
             role="dialog"
+            aria-label={t.menuOpen}
             aria-modal="true"
-            className="fixed inset-0 z-50 flex flex-col bg-secondary px-6 py-6 text-secondary-foreground"
-            initial={{ clipPath: "circle(0% at 92% 4%)" }}
-            animate={{ clipPath: "circle(150% at 92% 4%)" }}
-            exit={{ clipPath: "circle(0% at 92% 4%)" }}
-            transition={{ duration: 0.7, ease: EASE }}
+            className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-secondary px-6 py-6 text-secondary-foreground"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduce ? 0 : 0.2, ease: EASE }}
           >
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-2 font-display text-xl font-extrabold">
@@ -92,9 +115,10 @@ export function Navbar() {
                 DOT
               </span>
               <button
+                type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t.menuClose}
-                className="kicker p-2"
+                className="kicker min-h-11 min-w-11 p-2"
               >
                 ✕
               </button>
@@ -103,14 +127,14 @@ export function Navbar() {
               {ids.map((id, i) => (
                 <motion.li
                   key={id}
-                  initial={{ opacity: 0, y: 30 }}
+                  initial={false}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.25 + i * 0.06, duration: 0.6, ease: EASE }}
+                  transition={{ duration: 0 }}
                 >
                   <a
                     href={`#${id}`}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline gap-4 font-display text-5xl font-extrabold tracking-tight"
+                    className="flex items-baseline gap-4 font-display text-3xl font-extrabold md:text-5xl tracking-tight"
                   >
                     <span className="kicker text-ivory/50">0{i + 1}</span>
                     {t.nav[id]}

@@ -19,3 +19,9 @@
 - Venue details: https://visitsubotica.rs/en/turisticka-ponuda//cafes/dot-concept-bar-2/
 
 Draft notices are not legal certification.
+
+## Source-level changes
+- Venue photographs retained. Gallery loads lazily; terrace alt text corrected.
+- Archivo is the sole font family, locally served under SIL OFL (https://github.com/google/fonts/tree/main/ofl/archivo). Removed Google Fonts requests, Newsreader and hero italic styling.
+- Removed generic ping/pulse; improved search contrast, touch targets, modal keyboard navigation, localized skip link, storage fallback, reduced motion, and map disclaimer. Custom brand motion retained.
+- Lovable error forwarding restricted to development. No automatic embedded maps or social feeds found in reviewed source. Runtime network inspection still required.

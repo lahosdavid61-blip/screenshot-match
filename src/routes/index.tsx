@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LangProvider } from "@/i18n/LangContext";
+import { LangProvider, useLang } from "@/i18n/LangContext";
 import { business } from "@/data/business";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
@@ -58,16 +58,21 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
+  return <LangProvider><HomeContent /></LangProvider>;
+}
+
+function HomeContent() {
+  const { t } = useLang();
   return (
-    <LangProvider>
+    <>
       <a
-        href="#about"
+        href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-primary focus:p-3 focus:text-primary-foreground"
       >
-        Skip
+        {t.skipContent}
       </a>
       <Navbar />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Menu />
@@ -78,6 +83,6 @@ function Index() {
         <Visit />
       </main>
       <Footer />
-    </LangProvider>
+    </>
   );
 }

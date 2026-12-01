@@ -10,15 +10,17 @@ const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (typeof d
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("sr");
   useEffect(() => {
-    const s = localStorage.getItem("dot-lang") as Lang | null;
-    if (s && langs.includes(s)) setLangState(s);
+    try {
+      const s = localStorage.getItem("dot-lang") as Lang | null;
+      if (s && langs.includes(s)) setLangState(s);
+    } catch { /* Storage unavailable; use the default language. */ }
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang === "sr" ? "sr-Latn" : lang;
   }, [lang]);
   const setLang = (l: Lang) => {
     setLangState(l);
-    localStorage.setItem("dot-lang", l);
+    try { localStorage.setItem("dot-lang", l); } catch { /* Keep the in-memory choice. */ }
   };
   return <Ctx.Provider value={{ lang, setLang, t: dict[lang] }}>{children}</Ctx.Provider>;
 }

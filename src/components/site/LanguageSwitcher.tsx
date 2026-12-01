@@ -17,9 +17,11 @@ export function LanguageSwitcher() {
             </span>
           )}
           <button
+            type="button"
+            lang={l === "sr" ? "sr-Latn" : l}
             onClick={() => setLang(l)}
             aria-pressed={lang === l}
-            className={`relative px-1 py-1 uppercase transition-opacity ${lang === l ? "opacity-100" : "opacity-45 hover:opacity-80"}`}
+            className={`relative min-h-11 min-w-8 px-2 py-2 uppercase transition-opacity ${lang === l ? "opacity-100" : "opacity-80 hover:opacity-100"}`}
           >
             {l}
             <span

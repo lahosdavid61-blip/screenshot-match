@@ -2,6 +2,7 @@ export type Lang = "sr" | "hu" | "en";
 export const langs: Lang[] = ["sr", "hu", "en"];
 
 const sr = {
+  skipContent: "Pređi na sadržaj",
   nav: {
     home: "Početna",
     about: "O nama",
@@ -14,7 +15,7 @@ const sr = {
   hero: {
     sub: "Concept Bar",
     loc: "Subotica / Srbija",
-    line: "Kafa ujutru, pivo uveče. Mala tačka u centru grada.",
+    line: "Kafić i bar u centru grada.",
     menu: "Pogledaj meni",
     dir: "Kako do nas",
     scroll: "Skroluj",
@@ -22,8 +23,8 @@ const sr = {
   about: {
     kicker: "O nama",
     title: "Dizajn, ljudi i dobro piće — na jednom mestu.",
-    body: "DOT je urbani concept bar u centru Subotice, nekoliko koraka od Gradske kuće. Moderan enterijer, opuštena atmosfera i pažljivo složena karta pića: od jutarnje kafe do koktela i vina uveče.",
-    facts: ["Centar grada, kod Gradske kuće", "Besplatan Wi-Fi", "Povremeno živa muzika"],
+    body: "DOT je concept bar u centru Subotice. Pogledajte meni, lokaciju i kontakt.",
+    facts: ["Centar grada, kod Gradske kuće"],
     maps: "Otvori Google Maps",
     sources: "Izvori",
   },
@@ -124,6 +125,7 @@ const sr = {
     kicker: "Galerija",
     title: "Mesto",
     ph: "Autentične fotografije čekaju odobrenje vlasnika",
+    terrace: "Terasa",
     shots: {
       interior: "Enterijer",
       bar: "Šank",
@@ -139,7 +141,7 @@ const sr = {
   event: {
     kicker: "Zabava",
     title: "Muzika, ljudi i noć u DOT-u.",
-    body: "Jedan zabeležen trenutak iz atmosfere bara — muzika, razgovori i čaše koje ostaju do kasno.",
+    body: "Aktuelne informacije o događajima proverite na našem Instagram profilu.",
     caption: "Atmosfera DOT-a, posle zalaska sunca",
     musicCaption: "Živa muzika u DOT-u",
   },
@@ -154,6 +156,7 @@ const sr = {
   },
   social: { kicker: "Instagram", title: "Šta je novo — pratite nas.", cta: "@dotconceptbar" },
   visit: {
+    mapNote: "Šematski prikaz lokacije; za tačnu rutu otvorite Google Maps.",
     kicker: "Dođi",
     title: "Vidimo se u DOT-u",
     address: "Adresa",
@@ -187,6 +190,7 @@ const sr = {
 type Dict = typeof sr;
 
 const hu: Dict = {
+  skipContent: "Ugrás a tartalomhoz",
   nav: {
     home: "Kezdőlap",
     about: "Rólunk",
@@ -199,7 +203,7 @@ const hu: Dict = {
   hero: {
     sub: "Concept Bar",
     loc: "Szabadka / Szerbia",
-    line: "Reggel kávé, este sör. Egy kis pont a belváros szívében.",
+    line: "Kávézó és bár a belvárosban.",
     menu: "Itallap",
     dir: "Útvonal",
     scroll: "Görgess",
@@ -207,8 +211,8 @@ const hu: Dict = {
   about: {
     kicker: "Rólunk",
     title: "Design, emberek és jó italok — egy helyen.",
-    body: "A DOT egy városi concept bar Szabadka belvárosában, néhány lépésre a Városházától. Modern belső tér, laza hangulat és gondosan összeállított itallap: a reggeli kávétól az esti koktélokig és borokig.",
-    facts: ["Belváros, a Városháza mellett", "Ingyenes Wi-Fi", "Időnként élő zene"],
+    body: "A DOT egy concept bar Szabadka belvárosában. Tekintsd meg az itallapot, a címet és az elérhetőségeket.",
+    facts: ["Belváros, a Városháza közelében"],
     maps: "Google Maps megnyitása",
     sources: "Források",
   },
@@ -309,6 +313,7 @@ const hu: Dict = {
     kicker: "Galéria",
     title: "A helyszín",
     ph: "A hiteles fotók a tulajdonosi jóváhagyásra várnak",
+    terrace: "Utcai terasz",
     shots: {
       interior: "Belső tér",
       bar: "Pult",
@@ -324,7 +329,7 @@ const hu: Dict = {
   event: {
     kicker: "Szórakozás",
     title: "Zene, emberek és egy este a DOT-ban.",
-    body: "Egy valódi pillanat a bár hangulatából — zene, beszélgetések és poharak egészen estig.",
+    body: "Az aktuális programokról az Instagram-profilon tájékozódhatsz.",
     caption: "A DOT hangulata napnyugta után",
     musicCaption: "Élő zene a DOT-ban",
   },
@@ -339,6 +344,7 @@ const hu: Dict = {
   },
   social: { kicker: "Instagram", title: "Újdonságok — kövess minket.", cta: "@dotconceptbar" },
   visit: {
+    mapNote: "Sematikus helyszínrajz; a pontos útvonalért nyisd meg a Google Térképet.",
     kicker: "Látogass el",
     title: "Találkozzunk a DOT-ban",
     address: "Cím",
@@ -371,6 +377,7 @@ const hu: Dict = {
 };
 
 const en: Dict = {
+  skipContent: "Skip to content",
   nav: {
     home: "Home",
     about: "About",
@@ -383,7 +390,7 @@ const en: Dict = {
   hero: {
     sub: "Concept Bar",
     loc: "Subotica / Serbia",
-    line: "Coffee in the morning, beer at night. A small dot in the city centre.",
+    line: "A café and bar in the city centre.",
     menu: "View menu",
     dir: "Get directions",
     scroll: "Scroll",
@@ -391,8 +398,8 @@ const en: Dict = {
   about: {
     kicker: "About",
     title: "Design, people and good drinks — in one place.",
-    body: "DOT is an urban concept bar in central Subotica, a few steps from City Hall. A modern interior, a relaxed crowd and a considered drinks list: from morning coffee to cocktails and wine in the evening.",
-    facts: ["City centre, by City Hall", "Free Wi-Fi", "Live music now and then"],
+    body: "DOT is a concept bar in central Subotica. See the menu, location and contact details.",
+    facts: ["City centre, near City Hall"],
     maps: "Open Google Maps",
     sources: "Sources",
   },
@@ -493,6 +500,7 @@ const en: Dict = {
     kicker: "Gallery",
     title: "The venue",
     ph: "Authentic photos pending owner approval",
+    terrace: "Street terrace",
     shots: {
       interior: "Interior",
       bar: "The bar",
@@ -508,7 +516,7 @@ const en: Dict = {
   event: {
     kicker: "Entertainment",
     title: "Music, people and a night at DOT.",
-    body: "A real moment from the bar atmosphere — music, conversation and glasses that stay late into the night.",
+    body: "For current events, check our Instagram profile.",
     caption: "The DOT mood after sunset",
     musicCaption: "Live music at DOT",
   },
@@ -523,6 +531,7 @@ const en: Dict = {
   },
   social: { kicker: "Instagram", title: "What's new — follow along.", cta: "@dotconceptbar" },
   visit: {
+    mapNote: "Illustrative location diagram; open Google Maps for accurate directions.",
     kicker: "Visit",
     title: "See you at DOT",
     address: "Address",

@@ -40,6 +40,7 @@ export function MapVisual() {
       <div className="absolute left-6 top-6 max-w-[13rem]">
         <p className="kicker opacity-55">DOT / Subotica</p>
         <p className="mt-3 font-display text-2xl font-bold leading-tight">{business.street}</p>
+        <p className="mt-2 text-xs leading-relaxed">{t.visit.mapNote}</p>
       </div>
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <span className="relative flex size-14 items-center justify-center rounded-full bg-dot-red text-white">
