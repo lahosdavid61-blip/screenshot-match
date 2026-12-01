@@ -25,3 +25,7 @@ Draft notices are not legal certification.
 - Archivo is the sole font family, locally served under SIL OFL (https://github.com/google/fonts/tree/main/ofl/archivo). Removed Google Fonts requests, Newsreader and hero italic styling.
 - Removed generic ping/pulse; improved search contrast, touch targets, modal keyboard navigation, localized skip link, storage fallback, reduced motion, and map disclaimer. Custom brand motion retained.
 - Lovable error forwarding restricted to development. No automatic embedded maps or social feeds found in reviewed source. Runtime network inspection still required.
+
+## Consent and photo viewer update (2026-12-01)
+- First-party dot_consent_v1 cookie stores accepted/necessary only, for 180 days. No identifier, analytics or advertising enabled. Optional localStorage language/theme persistence now requires acceptance; rejection clears both keys. Footer settings allow withdrawal. Both decisions receive the same neutral localized acknowledgement; the CSS latte-heart illustration is decorative and supports reduced motion. Cookie/Privacy policies updated. Verify actual deployed cookies/network and owner approval before launch.
+- Mobile section 01 photo occupies a usable viewport (100svh minus navigation allowance); desktop aspect ratio preserved. Gallery viewer uses a body portal and translucent 12px backdrop blur with opaque fallback. Verify on actual devices.

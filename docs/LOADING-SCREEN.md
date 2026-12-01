@@ -25,3 +25,6 @@ remain directly accessible. No new dependencies.
 Validate with the existing test/build commands and real-device browser
 measurements on cached and throttled connections, portrait and landscape,
 all themes, and reduced motion.
+
+## Consent integration
+Stored theme and language are restored only after accepting optional preferences. The consent prompt waits until the two-second startup overlay has finished. The startup timing is unchanged.
