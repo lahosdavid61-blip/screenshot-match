@@ -3,9 +3,10 @@ import { useLang } from "@/i18n/LangContext";
 import { business } from "@/data/business";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { EASE } from "./ui";
+import { legalLinks, legalCopy } from "@/i18n/legal";
 
 export function Footer() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const reduce = useReducedMotion();
   const b = business;
   return (
@@ -58,7 +59,10 @@ export function Footer() {
         <p className="mt-8 border-t border-ivory/20 pt-6 text-xs text-ivory/60">
           © {new Date().getFullYear()} DOT Concept Bar, Subotica. {t.footer.rights}
         </p>
-        <p className="mt-3 text-xs text-ivory/60">
+        <nav aria-label={legalCopy[lang].navigation} className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+          {legalLinks.map(({ key, href }) => <a key={key} href={href} className="inline-flex min-h-11 items-center underline underline-offset-4">{legalCopy[lang].pages[key].title}</a>)}
+        </nav>
+        <p className="mt-4 text-xs text-ivory/85">
           <a
             href="https://github.com/dont-text-me/RoastedCoffeeDefectDataset"
             target="_blank"

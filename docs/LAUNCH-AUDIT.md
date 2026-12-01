@@ -1,0 +1,21 @@
+# Pre-publication audit — 2026-12-01
+
+## Public-launch blockers
+- Confirm registered operator/controller name, registered office, APR registration number, PIB and VAT status if relevant. Do not guess. Confirm venue contact, prices, opening hours and consumer complaint procedure.
+- Finalize the three-language draft policies with owner and Serbian counsel. Verify Vercel/Yahoo processing arrangements, subprocessors, international transfers, logs and retention. Verify actual production browser requests, cookies and hosting-injected analytics. Local theme/language preferences do not automatically require a tracking banner; block non-essential storage or tracking pending legally required consent.
+- No form, online payment or checkout exists. Do not add a consent checkbox to local menu search. Future forms need data minimization, an appropriate legal basis, notice and separate opt-in for optional marketing.
+- Existing photographs remain visible at the user's explicit request for the development preview; this is NOT evidence of permission. Obtain written reuse rights from copyright owners, permission for recognizable people where needed, and owner authorization for the logo. A Vercel URL is not private merely because it is unadvertised. Use deployment protection until cleared.
+- Direct Google review text was not accessible for verification and republication rights were not confirmed. Copied excerpts and fixed rating removed; link to original Google listing instead.
+- Check Serbia Advertising Law arts. 46–48 for alcohol promotion, including spirits and event imagery; menu information and promotion may be treated differently. Confirm warnings and limits before launch.
+- Run production build, lint, typecheck, browser accessibility/contrast, network inspection and link crawler. User's numeric off-scale/off-grid/stock-animation counts cannot be reproduced without original tool and settings.
+
+## Sources
+- Serbian personal data protection law: https://poverenik.rs/zastita-podataka-o-licnosti/
+- Electronic Communications Law 35/2023, art. 160: https://pravno-informacioni-sistem.rs/SlGlasnikPortal/eli/rep/sgrs/skupstina/zakon/2023/35/1/reg
+- Electronic commerce: https://www.paragraf.rs/propisi/zakon_o_elektronskoj_trgovini.html
+- Consumer Protection Law 35/2026 (confirm transitional provisions): https://www.paragraf.rs/propisi/zakon-o-zastiti-potrosaca-2026.html
+- Hospitality: https://www.paragraf.rs/propisi/zakon-o-ugostiteljstvu.html
+- Advertising: https://www.paragraf.rs/propisi/zakon_o_oglasavanju.html
+- Venue details: https://visitsubotica.rs/en/turisticka-ponuda//cafes/dot-concept-bar-2/
+
+Draft notices are not legal certification.
