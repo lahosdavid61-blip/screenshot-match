@@ -47,18 +47,21 @@ export function MapVisual() {
           <MapPin className="size-6" fill="currentColor" aria-hidden />
         </span>
       </div>
-      <a
-        href={business.directions}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="absolute bottom-6 left-6 inline-flex items-center gap-2 border border-current/30 bg-[var(--map-bg)]/80 px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.12em] backdrop-blur transition-colors hover:bg-[var(--map-label)] hover:text-[var(--map-bg)]"
-      >
-        <Navigation className="size-4" aria-hidden />
-        {t.visit.dir}
-      </a>
-      <span className="absolute bottom-7 right-6 font-display text-xs font-semibold uppercase tracking-[0.16em] opacity-90">
-        {business.geo.lat} / {business.geo.lng}
-      </span>
+      {/* Shared layout prevents translated labels and coordinates from overlapping. */}
+      <div className="absolute inset-x-4 bottom-4 flex flex-col items-start gap-3 sm:inset-x-6 sm:bottom-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <a
+          href={business.directions}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex min-h-11 max-w-full items-center gap-2 border border-current/30 bg-[var(--map-bg)] px-4 py-3 font-display text-xs font-semibold uppercase tracking-[0.12em] transition-colors hover:bg-[var(--map-label)] hover:text-[var(--map-bg)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        >
+          <Navigation className="size-4 shrink-0" aria-hidden />
+          <span className="min-w-0 break-words">{t.visit.dir}</span>
+        </a>
+        <span className="max-w-full break-words font-display text-xs font-semibold tabular-nums tracking-wider opacity-90 sm:ml-auto sm:text-right">
+          {business.geo.lat} / {business.geo.lng}
+        </span>
+      </div>
     </div>
   );
 }
