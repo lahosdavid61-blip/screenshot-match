@@ -83,14 +83,24 @@ export function CookieConsent() {
               <span className="block text-sm font-semibold">{copy.language}</span>
               <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.languageDetail}</span>
             </span>
-            <input type="checkbox" role="switch" checked={language} onChange={e => setLanguage(e.target.checked)} className="dot-consent-toggle" />
+            <span className="dot-consent-switch">
+              <input type="checkbox" role="switch" checked={language} onChange={e => setLanguage(e.target.checked)} className="dot-consent-toggle" />
+              <span className="dot-consent-track" aria-hidden="true">
+                <span className="dot-consent-thumb" />
+              </span>
+            </span>
           </label>
           <label className="dot-consent-category">
             <span className="min-w-0">
               <span className="block text-sm font-semibold">{copy.appearance}</span>
               <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.appearanceDetail}</span>
             </span>
-            <input type="checkbox" role="switch" checked={appearance} onChange={e => setAppearance(e.target.checked)} className="dot-consent-toggle" />
+            <span className="dot-consent-switch">
+              <input type="checkbox" role="switch" checked={appearance} onChange={e => setAppearance(e.target.checked)} className="dot-consent-toggle" />
+              <span className="dot-consent-track" aria-hidden="true">
+                <span className="dot-consent-thumb" />
+              </span>
+            </span>
           </label>
         </fieldset>
         <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border py-3 text-xs text-muted-foreground">
@@ -106,7 +116,7 @@ export function CookieConsent() {
       {thanks && <div role="status" aria-live="polite" className="dot-consent-thanks border border-border bg-card text-card-foreground">
         <LatteHeart />
         <p className="text-2xl font-bold tracking-tight">{copy.thanks}</p>
-        <button type="button" aria-label={copy.close} onClick={() => { window.clearTimeout(timer.current); setThanks(false); }} className="absolute right-2 top-2 flex size-11 items-center justify-center text-lg">×</button>
+        <button type="button" aria-label={copy.close} onClick={() => { window.clearTimeout(timer.current); setThanks(false); }} className="dot-consent-close absolute right-2 top-2 flex size-11 items-center justify-center text-lg">×</button>
       </div>}
     </>
   );

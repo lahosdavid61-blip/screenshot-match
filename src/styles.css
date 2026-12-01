@@ -372,12 +372,22 @@ main[id], section[id], #hours { scroll-margin-top: 6rem; }
   font-weight: 600;
   line-height: 1.2;
   overflow-wrap: anywhere;
-  transition: background-color .2s, color .2s;
+  transition: transform 180ms var(--ease-dot), background-color 180ms ease, color 180ms ease;
 }
-.dot-consent-action:hover, .dot-consent-action:focus-visible {
+.dot-consent-action:focus-visible {
   background: var(--foreground);
   color: var(--background);
 }
+.dot-consent-close { transition: transform 180ms var(--ease-dot); }
+@media (hover: hover) and (pointer: fine) {
+  .dot-consent-action:hover {
+    transform: translateY(-2px);
+    background: var(--foreground);
+    color: var(--background);
+  }
+  .dot-consent-close:hover { transform: translateY(-2px); }
+}
+.dot-consent-action:active, .dot-consent-close:active { transform: translateY(0); }
 .dot-consent-thanks { width: min(18rem, calc(100% - 2rem)); text-align: center; }
 .dot-latte-art { width: 9rem; height: auto; margin: 0 auto .5rem; display: block; }
 .dot-latte-heart { transform-origin: 69px 61px; animation: dot-latte-pour 1.25s var(--ease-dot) .12s both; }
@@ -415,31 +425,66 @@ main[id], section[id], #hours { scroll-margin-top: 6rem; }
   border-bottom: 1px solid var(--border);
   cursor: pointer;
 }
-.dot-consent-toggle {
-  appearance: none;
+.dot-consent-switch {
+  position: relative;
   flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 44px;
+}
+/* Real input remains focusable; the separate thumb works consistently in Safari. */
+.dot-consent-toggle {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.dot-consent-track {
+  position: relative;
+  box-sizing: border-box;
   width: 2.75rem;
   height: 1.5rem;
   border: 1px solid var(--muted-foreground);
   border-radius: 999px;
   background: var(--muted);
-  position: relative;
-  cursor: pointer;
-  transition: background-color .18s, border-color .18s;
+  pointer-events: none;
+  transition: background-color 200ms ease, border-color 200ms ease;
 }
-.dot-consent-toggle::before {
-  content: "";
+.dot-consent-thumb {
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 16px;
-  height: 16px;
+  width: 1rem;
+  height: 1rem;
   background: var(--muted-foreground);
   border-radius: 50%;
-  transition: transform .18s var(--ease-dot);
+  transition: transform 220ms var(--ease-dot), background-color 200ms ease;
 }
-.dot-consent-toggle:checked { background: var(--primary); border-color: var(--primary); }
-.dot-consent-toggle:checked::before { transform: translateX(20px); background: var(--primary-foreground); }
+.dot-consent-toggle:checked + .dot-consent-track {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.dot-consent-toggle:checked + .dot-consent-track .dot-consent-thumb {
+  transform: translateX(20px);
+  background: var(--primary-foreground);
+}
+.dot-consent-toggle:focus-visible + .dot-consent-track {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot-consent-action, .dot-consent-close, .dot-consent-track, .dot-consent-thumb {
+    transition: none !important;
+  }
+  .dot-consent-action:hover, .dot-consent-close:hover {
+    transform: none;
+  }
+}
 @media (max-width: 767px) {
   .dot-consent-panel { width: auto; max-height: calc(100dvh - 6rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
 }
