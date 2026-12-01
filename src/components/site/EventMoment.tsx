@@ -27,7 +27,9 @@ export function EventMoment() {
               src="/dot-event-upscaled.png"
               alt={t.event.title}
               className="aspect-[4/5] w-full object-cover"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
+              fetchPriority="low"
             />
             <figcaption className="kicker mt-4 text-ivory/55">{t.event.caption}</figcaption>
           </motion.figure>
@@ -41,7 +43,9 @@ export function EventMoment() {
               src="/dot-music.jpg"
               alt={t.event.musicCaption}
               className="aspect-[4/5] w-full object-cover"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
+              fetchPriority="low"
             />
             <figcaption className="kicker mt-4 text-ivory/55">{t.event.musicCaption}</figcaption>
           </motion.figure>

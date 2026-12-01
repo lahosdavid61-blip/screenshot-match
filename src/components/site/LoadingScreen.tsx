@@ -11,6 +11,8 @@ export function LoadingScreen({ initial = false }: { initial?: boolean }) {
         alt=""
         className="brand-logo dot-loading-logo"
         decoding="async"
+        fetchPriority="high"
+        loading="eager"
         draggable={false}
       />
       {/* Keep the existing LoadingCoffeeBean component independent; intentionally not rendered. */}

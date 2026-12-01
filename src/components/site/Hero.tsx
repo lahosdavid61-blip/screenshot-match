@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useBootReady } from "@/hooks/use-boot-ready";
 import { useLang } from "@/i18n/LangContext";
 import { business } from "@/data/business";
 import { EASE, Magnetic } from "./ui";
@@ -10,12 +11,13 @@ const heroAction = "group inline-flex w-full min-h-11 items-center justify-betwe
 export function Hero() {
   const { t } = useLang();
   const reduce = useReducedMotion();
+  const ready = useBootReady();
   const beanArea = useRef<HTMLHeadingElement>(null);
   const [beanMotion, setBeanMotion] = useState<BeanMotionState>("idle");
 
   useEffect(() => {
     const area = beanArea.current;
-    if (!area || reduce || typeof IntersectionObserver === "undefined") return;
+    if (!ready || !area || reduce || typeof IntersectionObserver === "undefined") return;
     let inView = false;
     const sync = () => {
       const running = inView && document.visibilityState === "visible";
@@ -31,7 +33,7 @@ export function Hero() {
       observer.disconnect();
       document.removeEventListener("visibilitychange", sync);
     };
-  }, [reduce]);
+  }, [ready, reduce]);
   const { scrollY } = useScroll();
   const y = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 120]);
   const init = (d: number) => (reduce ? false : { opacity: 0, y: 20, transition: { delay: d } });
@@ -46,7 +48,7 @@ export function Hero() {
         <motion.p
           className="kicker col-span-6"
           initial={init(0)}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: reduce ? 0 : 0.9, duration: reduce ? 0 : 0.8, ease: EASE }}
         >
           {t.hero.loc}
@@ -54,7 +56,7 @@ export function Hero() {
         <motion.p
           className="kicker col-span-6 text-right"
           initial={init(0)}
-          animate={{ opacity: 1, y: 0 }}
+          animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ delay: reduce ? 0 : 1, duration: reduce ? 0 : 0.8, ease: EASE }}
         >
           46.0988° N — 19.6651° E
@@ -67,7 +69,7 @@ export function Hero() {
             <motion.span
               className="block font-display dot-wordmark font-extrabold leading-[0.78] tracking-[-0.08em]"
               initial={reduce ? false : { y: "100%" }}
-              animate={{ y: "0%" }}
+              animate={ready || reduce ? { y: "0%" } : { y: "100%" }}
               transition={{ duration: reduce ? 0 : 1.05, ease: EASE, delay: reduce ? 0 : 0.08 }}
             >
               DOT
@@ -78,7 +80,7 @@ export function Hero() {
             style={{ y }}
             className="absolute z-[2] right-[4%] top-[8%] block aspect-square w-[22vw] rounded-full bg-dot-red md:right-[10%] md:w-[13vw]"
             initial={reduce ? false : { scale: 0 }}
-            animate={{ scale: 1 }}
+            animate={ready || reduce ? { scale: 1 } : { scale: 0 }}
             transition={{ duration: reduce ? 0 : 0.85, ease: EASE, delay: reduce ? 0 : 0.48 }}
           />
           <RealCoffeeBeans foreground motionState={reduce ? "idle" : beanMotion} />
@@ -89,7 +91,7 @@ export function Hero() {
             aria-hidden
             className="col-span-12 font-display text-2xl font-bold uppercase tracking-[0.3em] md:col-span-4 md:text-3xl"
             initial={init(0)}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ delay: reduce ? 0 : 1.1, duration: reduce ? 0 : 0.8, ease: EASE }}
           >
             {t.hero.sub}
@@ -97,7 +99,7 @@ export function Hero() {
           <motion.p
             className="col-span-12 max-w-md border-l border-primary/50 pl-4 font-display leading-snug md:col-span-4"
             initial={init(0)}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ delay: reduce ? 0 : 1.25, duration: reduce ? 0 : 0.8, ease: EASE }}
           >
             <span className="block text-xl font-medium leading-tight md:text-2xl">
@@ -112,7 +114,7 @@ export function Hero() {
           <motion.div
             className="col-span-12 flex w-full max-w-[15rem] flex-col gap-2 md:col-span-4 md:ml-auto"
             initial={init(0)}
-            animate={{ opacity: 1, y: 0 }}
+            animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ delay: reduce ? 0 : 0.85, duration: reduce ? 0 : 0.55, ease: EASE }}
           >
             <Magnetic href="#menu" className={`${heroAction} border-primary bg-primary text-primary-foreground hover:border-foreground hover:bg-foreground hover:text-background`}>

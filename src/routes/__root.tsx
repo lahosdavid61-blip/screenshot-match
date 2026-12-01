@@ -92,6 +92,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "preload", href: "/fonts/archivo.ttf", as: "font", type: "font/ttf", crossOrigin: "anonymous" },
+      { rel: "preload", href: "/dot-logo.png", as: "image", fetchPriority: "high" },
       { rel: "icon", href: "/dot-logo.png", type: "image/png" },
     ],
   }),
@@ -103,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   useEffect(() => {
-    finishInitialLoading();
+    void finishInitialLoading();
   }, []);
 
   return (

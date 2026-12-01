@@ -21,7 +21,9 @@ export function About() {
             <img
               src="/dot-street-table-clean.png"
               alt={t.gallery.terrace}
-              loading="lazy"
+              loading="eager"
+              decoding="async"
+              fetchPriority="low"
               className="h-full w-full object-cover"
             />
           </motion.div>

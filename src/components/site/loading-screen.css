@@ -18,11 +18,12 @@
   transition: opacity 220ms var(--ease-dot), visibility 220ms;
 }
 
-/* On slow hydration, start with a readable logo instead of a blank frame. */
+/* Initial homepage loading is visible from the first server-rendered paint. */
 html[data-dot-boot="loading"] .dot-loading-screen--boot {
   opacity: 1;
   visibility: visible;
   transition: none;
+  pointer-events: auto;
 }
 
 /* Do not mask usable content while a keyboard user is interacting with it. */
@@ -109,4 +110,11 @@ html[data-dot-loading-lang="en"] .dot-loading-screen--boot [data-loading-lang="e
     animation: none !important;
     transition: none !important;
   }
+}
+
+/* Do not scroll or run decorative CSS motion behind the startup overlay. */
+html { scrollbar-gutter: stable; }
+html[data-dot-home="true"][data-dot-boot="loading"] { overflow: hidden; scroll-behavior: auto; }
+html[data-dot-home="true"][data-dot-boot="loading"] :is(.dot-drink-art, .dot-section-art, .dot-bean-layer) * {
+  animation-play-state: paused !important;
 }
