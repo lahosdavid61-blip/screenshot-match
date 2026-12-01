@@ -49,7 +49,7 @@ export function Menu() {
               {cats.map(c => (
                 <button key={c} type="button" aria-pressed={!query.trim() && cat === c}
                   onClick={() => { setCat(c); setQuery(""); }}
-                  className={`relative py-2 text-left font-display text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-primary md:text-base ${!query.trim() && cat === c ? "text-ivory after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary" : "text-ivory/65 hover:text-ivory"}`}>
+                  className={`relative min-h-11 py-2 text-left font-display text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-ivory md:text-base ${!query.trim() && cat === c ? "text-ivory after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-primary" : "text-ivory/85 hover:text-ivory"}`}>
                   {c === "all" ? t.menu.all : t.menu.cats[c]}
                 </button>
               ))}
@@ -58,8 +58,8 @@ export function Menu() {
               <Search aria-hidden className="size-4 shrink-0 text-ivory/60" />
               <label htmlFor="menu-search" className="sr-only">{t.menu.search}</label>
               <input id="menu-search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t.menu.search}
-                className="w-full min-w-0 bg-transparent text-sm text-ivory outline-none placeholder:text-ivory/50" />
-              {query && <button type="button" aria-label={t.menu.clear} onClick={() => setQuery("")} className="text-ivory/70 hover:text-ivory"><X className="size-4" /></button>}
+                className="w-full min-w-0 bg-transparent text-sm text-ivory outline-none placeholder:text-ivory/75 focus-visible:outline focus-visible:outline-ivory" />
+              {query && <button type="button" aria-label={t.menu.clear} onClick={() => setQuery("")} className="flex size-11 items-center justify-center text-ivory hover:text-ivory"><X className="size-4" /></button>}
             </div>
           </div>
           <div className={`mt-6 grid items-start gap-6 ${cat !== "all" && !query.trim() ? "md:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] md:gap-10" : ""}`}>
@@ -94,7 +94,7 @@ export function Menu() {
               {groups.length === 0 && <p className="py-6 text-sm text-ivory/70">{t.menu.empty}</p>}
             </div>
           </div>
-          <div className="mt-7 flex flex-col gap-4 border-t border-ivory/20 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 border-t border-ivory/20 pt-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-ivory/65">{t.menu.note}</p>
             <Magnetic href={business.instagram} external className={btn.lineDark}>Instagram</Magnetic>
           </div>

@@ -65,7 +65,7 @@ export function Hero() {
           <RealCoffeeBeans motionState={reduce ? "idle" : beanMotion} />
           <span aria-hidden className="relative z-[1] block overflow-hidden">
             <motion.span
-              className="block font-display text-[34vw] font-extrabold leading-[0.78] tracking-[-0.08em] md:text-[27vw]"
+              className="block font-display dot-wordmark font-extrabold leading-[0.78] tracking-[-0.08em]"
               initial={reduce ? false : { y: "100%" }}
               animate={{ y: "0%" }}
               transition={{ duration: reduce ? 0 : 1.05, ease: EASE, delay: reduce ? 0 : 0.08 }}
@@ -95,12 +95,12 @@ export function Hero() {
             {t.hero.sub}
           </motion.p>
           <motion.p
-            className="col-span-12 max-w-md border-l border-primary/50 pl-4 font-serif leading-snug md:col-span-4"
+            className="col-span-12 max-w-md border-l border-primary/50 pl-4 font-display leading-snug md:col-span-4"
             initial={init(0)}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: reduce ? 0 : 1.25, duration: reduce ? 0 : 0.8, ease: EASE }}
           >
-            <span className="block text-xl italic leading-tight md:text-2xl">
+            <span className="block text-xl font-medium leading-tight md:text-2xl">
               {quoteLead}{quoteRest.length ? "." : ""}
             </span>
             {quoteRest.length > 0 && (
@@ -129,7 +129,7 @@ export function Hero() {
         className="kicker absolute bottom-6 left-5 flex items-center gap-3 md:left-10"
       >
         <span className="relative h-10 w-px overflow-hidden bg-border">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-pulse bg-foreground motion-reduce:animate-none" />
+          <span className="absolute inset-x-0 top-0 h-1/2 bg-foreground motion-reduce:animate-none" />
         </span>
         {t.hero.scroll}
       </a>

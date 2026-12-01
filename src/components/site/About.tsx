@@ -20,7 +20,8 @@ export function About() {
           >
             <img
               src="/dot-street-table-clean.png"
-              alt={t.gallery.shots.interior}
+              alt=""
+              loading="lazy"
               className="h-full w-full object-cover"
             />
           </motion.div>

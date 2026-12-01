@@ -79,7 +79,7 @@
   --color-warmgrey: var(--warmgrey);
   --color-dot-red: var(--dot-red);
   --font-display: "Archivo", system-ui, sans-serif;
-  --font-serif: "Newsreader", Georgia, serif;
+  --font-serif: var(--font-display);
 }
 
 :root {
@@ -148,8 +148,8 @@
     scroll-behavior: smooth;
   }
   body {
-    font-family: var(--font-serif);
-    font-size: 1.0625rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
     -webkit-font-smoothing: antialiased;
   }
   h1,
@@ -315,4 +315,21 @@
   --drink-panel: oklch(0.985 0 0);
   --drink-panel-fg: oklch(0.14 0 0);
   --drink-panel-border: oklch(0.14 0 0 / 18%);
+}
+
+/* Single locally served Archivo family; SIL OFL in public/fonts/OFL.txt. */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+html[data-dot-reload="true"][data-dot-boot="loading"] { scroll-behavior: auto; }
+main[id], section[id], #hours { scroll-margin-top: 6rem; }
+.dot-wordmark { font-size: clamp(5rem, 34vw, 25rem); }
+@media (min-width: 768px) { .dot-wordmark { font-size: clamp(5rem, 27vw, 25rem); } }
+@media (max-width: 767px) { body { padding-bottom: calc(4rem + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

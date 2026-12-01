@@ -16,6 +16,7 @@ export function Gallery() {
         <div className="mt-16 grid grid-cols-1 gap-4 md:grid-cols-12 md:auto-rows-[minmax(0,1fr)]">
           {gallery.map((g, i) => (
             <motion.button
+              type="button"
               key={g.id}
               onClick={() => setIdx(i)}
               aria-label={t.gallery.shots[g.key]}
@@ -29,7 +30,7 @@ export function Gallery() {
                 src={g.src}
                 alt={t.gallery.shots[g.key]}
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                loading={i > 1 ? "lazy" : "eager"}
+                loading="lazy"
               />
             </motion.button>
           ))}

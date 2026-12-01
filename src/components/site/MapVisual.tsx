@@ -6,7 +6,7 @@ export function MapVisual() {
   const { t } = useLang();
 
   return (
-    <div className="relative h-full min-h-[560px] overflow-hidden border border-border bg-[var(--map-bg)] text-[var(--map-label)]">
+    <div className="relative h-full min-h-96 overflow-hidden border border-border bg-[var(--map-bg)] text-[var(--map-label)]">
       <svg viewBox="0 0 600 760" className="absolute inset-0 h-full w-full opacity-80" aria-hidden>
         <path
           d="M-30 145C100 175 220 120 650 155M-40 328C120 285 260 365 640 305M-20 530C180 470 335 600 640 520M120-30C165 130 120 330 168 800M335-30C300 160 385 280 318 800M505-20C470 160 540 350 460 800"
@@ -41,9 +41,8 @@ export function MapVisual() {
         <p className="kicker opacity-55">DOT / Subotica</p>
         <p className="mt-3 font-display text-2xl font-bold leading-tight">{business.street}</p>
       </div>
-      <div className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2">
-        <span className="absolute -inset-5 animate-ping rounded-full bg-dot-red/20" aria-hidden />
-        <span className="relative flex size-14 items-center justify-center rounded-full bg-dot-red text-white shadow-xl shadow-dot-red/30">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <span className="relative flex size-14 items-center justify-center rounded-full bg-dot-red text-white">
           <MapPin className="size-6" fill="currentColor" aria-hidden />
         </span>
       </div>
@@ -56,8 +55,8 @@ export function MapVisual() {
         <Navigation className="size-4" aria-hidden />
         {t.visit.dir}
       </a>
-      <span className="absolute bottom-7 right-6 font-display text-[10px] font-semibold uppercase tracking-[0.16em] opacity-45">
-        46.0988554 / 19.6651161
+      <span className="absolute bottom-7 right-6 font-display text-xs font-semibold uppercase tracking-[0.16em] opacity-90">
+        {business.geo.lat} / {business.geo.lng}
       </span>
     </div>
   );
