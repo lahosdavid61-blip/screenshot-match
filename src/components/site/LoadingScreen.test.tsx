@@ -59,9 +59,14 @@ describe("DOT loading screen", () => {
   });
 
   it("uses the existing logo and localized status labels", () => {
-    render(<LoadingScreen />);
-    expect(screen.getByRole("status")).toBeInTheDocument();
-    expect(screen.getByAltText("DOT Concept Bar")).toHaveAttribute("src", "/dot-logo.png");
+    const { container } = render(<LoadingScreen />);
+    expect(screen.getByRole("status")).toHaveClass("sr-only");
+    const images = container.querySelectorAll("img");
+    expect(images).toHaveLength(1);
+    expect(images[0]).toHaveAttribute("src", "/dot-logo.png");
+    expect(images[0]).toHaveAttribute("alt", "");
+    expect(container.querySelector(".dot-loading-rule")).toBeNull();
+    expect(container.querySelector(".dot-loading-bean")).toBeNull();
     expect(screen.getByText("Učitavanje")).toBeInTheDocument();
     expect(screen.getByText("Betöltés")).toBeInTheDocument();
     expect(screen.getByText("Loading")).toBeInTheDocument();

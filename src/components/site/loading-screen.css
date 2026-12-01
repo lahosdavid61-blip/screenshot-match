@@ -1,15 +1,14 @@
-/* Dedicated loading UI; uses the current DOT theme and existing imagery. */
+/* DOT loading screen. One original brand mark, one existing theme surface. */
 .dot-loading-screen {
   position: fixed;
   z-index: 60;
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 2rem;
+  padding: 1.5rem;
   background: var(--background);
   color: var(--foreground);
   pointer-events: none;
-  font-family: var(--font-display);
   isolation: isolate;
 }
 
@@ -19,14 +18,15 @@
   transition: opacity 220ms var(--ease-dot), visibility 220ms;
 }
 
+/* On slow hydration, start with a readable logo instead of a blank frame. */
 html[data-dot-boot="loading"] .dot-loading-screen--boot {
   opacity: 1;
   visibility: visible;
   transition: none;
 }
 
-/* Never obscure a keyboard-focused control, even during a pending route. */
-html:has(body :focus-visible) .dot-loading-screen--boot {
+/* Do not mask usable content while a keyboard user is interacting with it. */
+html:has(body :focus-visible) .dot-loading-screen {
   opacity: 0;
   visibility: hidden;
   transition: none;
@@ -40,51 +40,35 @@ html[data-dot-boot="loading"] .dot-loading-screen--route {
   visibility: hidden;
 }
 
-.dot-loading-content {
-  width: min(100%, 14rem);
-  display: grid;
-  justify-items: center;
-  gap: 1.2rem;
-}
-
 .dot-loading-logo {
   display: block;
-  width: clamp(7rem, 22vw, 10rem);
-  height: clamp(7rem, 22vw, 10rem);
+  width: clamp(7.5rem, 22vw, 11rem);
+  height: clamp(7.5rem, 22vw, 11rem);
+  max-width: 100%;
+  max-height: 60vh;
   object-fit: contain;
+  user-select: none;
+  transform-origin: center;
 }
 
-.dot-loading-rule {
-  position: relative;
-  width: 100%;
-  height: 1px;
-  background: var(--border);
+html[data-dot-boot="loading"] .dot-loading-screen--boot .dot-loading-logo,
+.dot-loading-screen--route .dot-loading-logo {
+  animation: dot-loading-logo-reveal 340ms var(--ease-dot) both;
 }
 
-.dot-loading-accent {
-  position: absolute;
-  inset-inline-start: calc(50% - 3px);
-  top: -2.5px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--dot-red);
-}
-
-.dot-loading-detail {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  min-height: 2rem;
-}
-
+/* Status text is strictly screen-reader-only; never part of the composition.
+   Explicit clipping also makes this independent of Tailwind utility generation. */
 .dot-loading-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: var(--muted-foreground);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 .dot-loading-label [data-loading-lang] {
@@ -109,42 +93,19 @@ html[data-dot-loading-lang="en"] .dot-loading-screen--boot [data-loading-lang="e
   display: inline;
 }
 
-/* Optional coffee-bean animation: remove this block along with LoadingCoffeeBean. */
-.dot-loading-bean {
-  display: block;
-  width: 2.15rem;
-  height: 1.6rem;
-  flex: none;
-  transform: rotate(-20deg);
-  transform-origin: center;
-}
-
-.dot-loading-bean-photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  clip-path: polygon(1% 43%, 5% 26%, 15% 12%, 30% 3%, 45% 1%, 60% 4%, 73% 11%, 83% 22%, 89% 38%, 89% 55%, 84% 71%, 75% 82%, 62% 89%, 45% 89%, 28% 84%, 14% 76%, 5% 64%, 1% 53%);
-}
-
-html[data-dot-boot="loading"] .dot-loading-screen--boot .dot-loading-bean,
-.dot-loading-screen--route .dot-loading-bean {
-  animation: dot-loading-bean-float 1.6s ease-in-out infinite;
-}
-
-@keyframes dot-loading-bean-float {
-  0%, 100% { transform: translateY(0) rotate(-20deg); }
-  50% { transform: translateY(-4px) rotate(-7deg); }
-}
-
 @keyframes dot-loading-enter {
-  from { opacity: 0; }
+  from { opacity: 0.85; }
   to { opacity: 1; }
+}
+
+@keyframes dot-loading-logo-reveal {
+  from { opacity: 0.76; transform: translateY(3px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dot-loading-screen,
-  .dot-loading-screen .dot-loading-bean {
+  .dot-loading-logo {
     animation: none !important;
     transition: none !important;
   }

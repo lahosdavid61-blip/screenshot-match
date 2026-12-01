@@ -1,26 +1,32 @@
 # DOT loading screen
 
-The server shell contains an initially hidden, non-interactive loading layer. A small
-inline bootstrap restores the stored theme before paint and shows that layer only if
-hydration takes longer than 180 ms. The shell's hydration effect dismisses it with a
-220 ms opacity transition. Keyboard or pointer interaction dismisses it immediately;
-a five-second fail-open timeout protects the existing server-rendered content if
-JavaScript fails. No minimum splash duration, asset-download gate, or fake progress.
+## Design
 
-TanStack Router uses the same component for actual pending routes after 180 ms,
-with zero minimum pending time. Anchor links on the single-page website do not
-trigger the route loader.
+Only the original `/dot-logo.png` is visible. It is centered in the viewport, with
+a 340 ms restrained opacity, scale and position reveal, using the existing
+`--ease-dot` easing. The background and foreground come from the existing theme
+tokens. There is no visible loading text, progress indicator, extra branding,
+divider, or decorative container. The status text is clipped to a screen-reader-only
+region with the existing Serbian, Hungarian and English translations.
 
-The component uses the original /dot-logo.png, the three existing theme token sets,
-and localized status labels. Reduced motion disables the decorative animation.
-No additional package is required.
+The optional `LoadingCoffeeBean.tsx` component remains in the source tree but is
+not imported or rendered by the loading screen. It does not download an image or
+participate in loading. The homepage's real coffee-bean motion is unchanged.
+The old loading-specific bean CSS has been removed; any future reintroduction
+should keep its styles isolated with the optional component.
 
-## Remove only the coffee bean
+## Loading behavior
 
-In src/components/site/LoadingScreen.tsx, remove the LoadingCoffeeBean import and
-the <LoadingCoffeeBean /> element. Optionally delete LoadingCoffeeBean.tsx and the
-clearly marked coffee-bean styles in loading-screen.css. Keep the loader, bootstrap,
-logo, and accessibility labels unchanged.
+The existing initialization script restores the stored theme before paint and
+shows the initial layer only if hydration takes longer than 180 ms. The shell's
+hydration effect dismisses it with a 220 ms opacity transition. Keyboard or pointer
+interaction releases the overlay; a five-second fail-open timeout protects the
+server-rendered content if hydration fails. There is no artificial minimum
+splash duration, asset-download gate or fake progress.
+
+TanStack Router uses the same component for genuine pending routes after 180 ms,
+with zero minimum pending time. Ordinary homepage anchor links do not trigger
+the route loader. Reduced motion displays the original mark without animation.
 
 ## Validate locally
 
@@ -30,6 +36,19 @@ logo, and accessibility labels unchanged.
 - bun run test
 - bun run build
 
-In a browser, throttle CPU/network and reload in each theme; a slow hydration should
-show the loading screen and a fast hydration should skip it. Check a narrow mobile
-viewport, reduced-motion preference, keyboard navigation and normal anchor links.
+In a browser, throttle CPU/network and reload in Emerald, Noir and Chalk. Check
+fast and slow hydration, a narrow viewport, reduced motion, keyboard navigation,
+language selection and ordinary anchor links. Verify that no visible text or
+extra artwork appears. The loader must never block usable server-rendered content.
+
+## References
+
+- TanStack Router, data loading and pending component behavior:
+  https://tanstack.com/router/latest/docs/guide/data-loading
+- Webflow, loading animation design examples:
+  https://webflow.com/blog/loading-animation
+- Awwwards-inspired motion study, Olivier Larose:
+  https://blog.olivierlarose.com/tutorials/awwwards-landing-page
+
+Only general motion and restraint principles are used; no third-party code or
+visual assets have been copied.
