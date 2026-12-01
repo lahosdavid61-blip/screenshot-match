@@ -11,7 +11,7 @@ function subscribe(callback: () => void) {
 
 function snapshot() {
   const state = document.documentElement.getAttribute("data-dot-boot");
-  return state !== "loading" && state !== "waiting";
+  return state !== "loading" && state !== "waiting" && state !== "leaving";
 }
 
 // Keep the server/client initial render consistent; begin motion at release.

@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LoadingScreen } from "../components/site/LoadingScreen";
-import { finishInitialLoading, loadingBootstrap } from "../lib/loading";
+import { finishInitialLoading, loadingBootstrap, loadingClock } from "../lib/loading";
 
 function NotFoundComponent() {
   return (
@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   useEffect(() => {
-    void finishInitialLoading();
+    finishInitialLoading();
   }, []);
 
   return (
@@ -115,6 +115,7 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body>
         <LoadingScreen initial />
+        <script dangerouslySetInnerHTML={{ __html: loadingClock }} />
         {children}
         <Scripts />
       </body>

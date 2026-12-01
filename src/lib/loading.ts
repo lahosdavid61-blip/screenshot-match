@@ -1,7 +1,6 @@
-// Server-rendered bootstrap: restore preferences before paint and show the
-// homepage logo immediately. The server never sleeps or waits for browser assets.
-export const MIN_HOME_LOADING_MS = 3000;
-export const MAX_BOOT_LOADING_MS = 15000;
+// Server-rendered bootstrap: no artificial server or hydration delay.
+export const HOME_LOADING_MS = 2000;
+export const HOME_FADE_MS = 200;
 
 export const loadingBootstrap = `(function () {
   var root = document.documentElement;
@@ -11,7 +10,7 @@ export const loadingBootstrap = `(function () {
     var lang = localStorage.getItem("dot-lang");
     if (lang === "sr" || lang === "hu" || lang === "en") root.setAttribute("data-dot-loading-lang", lang);
   } catch (_) {}
-  if (root.getAttribute("data-dot-boot") === "ready") return;
+  if (root.hasAttribute("data-dot-boot")) return;
   var home = location.pathname === "/";
   var nav = window.performance && performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
   var reload = nav && nav.type === "reload";
@@ -29,64 +28,40 @@ export const loadingBootstrap = `(function () {
     root.setAttribute("data-dot-boot", "ready");
     document.removeEventListener("focusin", dismiss);
   }
-  // A keyboard user who focuses actual content can skip the decorative gate.
   document.addEventListener("focusin", dismiss, { once: true });
   if (!home && !reload) setTimeout(function () {
     if (root.getAttribute("data-dot-boot") === "waiting") root.setAttribute("data-dot-boot", "loading");
   }, 180);
-  setTimeout(dismiss, home ? ${MAX_BOOT_LOADING_MS} : 5000);
+  if (!home) setTimeout(dismiss, 2000);
 })();`;
 
-function readyImage(image: HTMLImageElement): Promise<void> {
-  // Also cover a lazy image introduced by a future homepage section.
-  image.loading = "eager";
-  if (typeof image.decode === "function") {
-    return image.decode().then(() => undefined, () => undefined);
-  }
-  if (image.complete) return Promise.resolve();
-  return new Promise(resolve => {
-    const settle = () => {
-      image.removeEventListener("load", settle);
-      image.removeEventListener("error", settle);
-      resolve();
-    };
-    image.addEventListener("load", settle, { once: true });
-    image.addEventListener("error", settle, { once: true });
-  });
-}
+// Placed immediately after the SSR logo in the body. The deadline is independent
+// of hydration, image decoding, fonts and network speed. Fade is inside 2 s.
+export const loadingClock = `(function () {
+  var root = document.documentElement;
+  if (root.getAttribute("data-dot-home") !== "true" || root.getAttribute("data-dot-boot") !== "loading") return;
+  if (root.hasAttribute("data-dot-clock")) return;
+  root.setAttribute("data-dot-clock", "started");
+  setTimeout(function () {
+    if (root.getAttribute("data-dot-boot") === "loading") root.setAttribute("data-dot-boot", "leaving");
+  }, ${HOME_LOADING_MS - HOME_FADE_MS});
+  setTimeout(function () {
+    if (root.getAttribute("data-dot-boot") === "ready") return;
+    if (root.getAttribute("data-dot-reload") === "true") window.scrollTo(0, 0);
+    root.setAttribute("data-dot-boot", "ready");
+  }, ${HOME_LOADING_MS});
+})();`;
 
-function delay(ms: number) {
-  return new Promise<void>(resolve => window.setTimeout(resolve, ms));
-}
-
-export async function finishInitialLoading() {
+export function finishInitialLoading() {
   const root = document.documentElement;
-  if (root.getAttribute("data-dot-boot") === "ready") return;
   if (root.getAttribute("data-dot-home") !== "true") {
     root.setAttribute("data-dot-boot", "ready");
     return;
   }
-  // The SSR document has already initiated image/font requests. Decode the
-  // actual images (rather than creating duplicate downloads) behind the logo.
-  const assets = Promise.allSettled([
-    ...Array.from(document.images, readyImage),
-    ...(document.fonts ? [document.fonts.ready] : []),
-  ]);
-  let timeout: number | undefined;
-  try {
-    await Promise.all([
-      delay(MIN_HOME_LOADING_MS),
-      Promise.race([assets, new Promise<void>(resolve => {
-        timeout = window.setTimeout(resolve, 12000);
-      })]),
-    ]);
-  } finally {
-    if (timeout !== undefined) window.clearTimeout(timeout);
-    if (root.getAttribute("data-dot-boot") !== "ready") {
-      if (root.getAttribute("data-dot-reload") === "true") {
-        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      }
-      root.setAttribute("data-dot-boot", "ready");
-    }
+  // Warm only eagerly requested images. Offscreen photography remains lazy on
+  // mobile and desktop. Image decoding never gates the splash deadline.
+  for (const image of Array.from(document.images)) {
+    if (image.loading === "lazy" || typeof image.decode !== "function") continue;
+    void image.decode().catch(() => undefined);
   }
 }

@@ -30,7 +30,7 @@ export function Gallery() {
                 src={g.src}
                 alt={t.gallery.shots[g.key]}
                 className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                loading="eager"
+                loading="lazy"
               decoding="async"
               fetchPriority="low"
               />

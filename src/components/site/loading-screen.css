@@ -5,7 +5,11 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  box-sizing: border-box;
+  height: 100%;
+  height: 100dvh;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  overflow: hidden;
   background: var(--background);
   color: var(--foreground);
   pointer-events: none;
@@ -15,7 +19,7 @@
 .dot-loading-screen--boot {
   opacity: 0;
   visibility: hidden;
-  transition: opacity 220ms var(--ease-dot), visibility 220ms;
+  transition: none;
 }
 
 /* Initial homepage loading is visible from the first server-rendered paint. */
@@ -24,6 +28,13 @@ html[data-dot-boot="loading"] .dot-loading-screen--boot {
   visibility: visible;
   transition: none;
   pointer-events: auto;
+}
+
+html[data-dot-boot="leaving"] .dot-loading-screen--boot {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 200ms var(--ease-dot);
 }
 
 /* Do not mask usable content while a keyboard user is interacting with it. */
@@ -37,16 +48,17 @@ html:has(body :focus-visible) .dot-loading-screen {
   animation: dot-loading-enter 160ms var(--ease-dot) both;
 }
 
-html[data-dot-boot="loading"] .dot-loading-screen--route {
+html:is([data-dot-boot="loading"], [data-dot-boot="leaving"]) .dot-loading-screen--route {
   visibility: hidden;
 }
 
 .dot-loading-logo {
   display: block;
-  width: clamp(7.5rem, 22vw, 11rem);
-  height: clamp(7.5rem, 22vw, 11rem);
+  width: clamp(6.5rem, 24vw, 10rem);
+  height: auto;
+  aspect-ratio: 1;
   max-width: 100%;
-  max-height: 60vh;
+  max-height: 40dvh;
   object-fit: contain;
   user-select: none;
   transform-origin: center;
@@ -114,7 +126,19 @@ html[data-dot-loading-lang="en"] .dot-loading-screen--boot [data-loading-lang="e
 
 /* Do not scroll or run decorative CSS motion behind the startup overlay. */
 html { scrollbar-gutter: stable; }
-html[data-dot-home="true"][data-dot-boot="loading"] { overflow: hidden; scroll-behavior: auto; }
+html[data-dot-home="true"]:is([data-dot-boot="loading"], [data-dot-boot="leaving"]) { overflow: hidden; scroll-behavior: auto; }
 html[data-dot-home="true"][data-dot-boot="loading"] :is(.dot-drink-art, .dot-section-art, .dot-bean-layer) * {
   animation-play-state: paused !important;
+}
+
+@media (max-width: 767px) {
+  .dot-loading-logo { width: clamp(6.5rem, 34vw, 9rem); }
+  html { scrollbar-gutter: auto; }
+}
+@media (max-height: 420px) and (orientation: landscape) {
+  .dot-loading-logo { width: min(8rem, 35dvh); }
+}
+/* Reduced motion keeps the mark static until the fixed release. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-dot-boot="leaving"] .dot-loading-screen--boot { opacity: 1; transition: none; }
 }

@@ -27,7 +27,7 @@ export function EventMoment() {
               src="/dot-event-upscaled.png"
               alt={t.event.title}
               className="aspect-[4/5] w-full object-cover"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               fetchPriority="low"
             />
@@ -43,7 +43,7 @@ export function EventMoment() {
               src="/dot-music.jpg"
               alt={t.event.musicCaption}
               className="aspect-[4/5] w-full object-cover"
-              loading="eager"
+              loading="lazy"
               decoding="async"
               fetchPriority="low"
             />

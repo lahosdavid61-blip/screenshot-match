@@ -49,7 +49,7 @@ export function Hero() {
           className="kicker col-span-6"
           initial={init(0)}
           animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ delay: reduce ? 0 : 0.9, duration: reduce ? 0 : 0.8, ease: EASE }}
+          transition={{ delay: reduce ? 0 : 0.08, duration: reduce ? 0 : 0.45, ease: EASE }}
         >
           {t.hero.loc}
         </motion.p>
@@ -57,7 +57,7 @@ export function Hero() {
           className="kicker col-span-6 text-right"
           initial={init(0)}
           animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ delay: reduce ? 0 : 1, duration: reduce ? 0 : 0.8, ease: EASE }}
+          transition={{ delay: reduce ? 0 : 0.12, duration: reduce ? 0 : 0.45, ease: EASE }}
         >
           46.0988° N — 19.6651° E
         </motion.p>
@@ -70,7 +70,7 @@ export function Hero() {
               className="block font-display dot-wordmark font-extrabold leading-[0.78] tracking-[-0.08em]"
               initial={reduce ? false : { y: "100%" }}
               animate={ready || reduce ? { y: "0%" } : { y: "100%" }}
-              transition={{ duration: reduce ? 0 : 1.05, ease: EASE, delay: reduce ? 0 : 0.08 }}
+              transition={{ duration: reduce ? 0 : 0.7, ease: EASE, delay: 0 }}
             >
               DOT
             </motion.span>
@@ -81,7 +81,7 @@ export function Hero() {
             className="absolute z-[2] right-[4%] top-[8%] block aspect-square w-[22vw] rounded-full bg-dot-red md:right-[10%] md:w-[13vw]"
             initial={reduce ? false : { scale: 0 }}
             animate={ready || reduce ? { scale: 1 } : { scale: 0 }}
-            transition={{ duration: reduce ? 0 : 0.85, ease: EASE, delay: reduce ? 0 : 0.48 }}
+            transition={{ duration: reduce ? 0 : 0.55, ease: EASE, delay: reduce ? 0 : 0.14 }}
           />
           <RealCoffeeBeans foreground motionState={reduce ? "idle" : beanMotion} />
         </h1>
@@ -92,7 +92,7 @@ export function Hero() {
             className="col-span-12 font-display text-2xl font-bold uppercase tracking-[0.3em] md:col-span-4 md:text-3xl"
             initial={init(0)}
             animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ delay: reduce ? 0 : 1.1, duration: reduce ? 0 : 0.8, ease: EASE }}
+            transition={{ delay: reduce ? 0 : 0.18, duration: reduce ? 0 : 0.45, ease: EASE }}
           >
             {t.hero.sub}
           </motion.p>
@@ -100,7 +100,7 @@ export function Hero() {
             className="col-span-12 max-w-md border-l border-primary/50 pl-4 font-display leading-snug md:col-span-4"
             initial={init(0)}
             animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ delay: reduce ? 0 : 1.25, duration: reduce ? 0 : 0.8, ease: EASE }}
+            transition={{ delay: reduce ? 0 : 0.22, duration: reduce ? 0 : 0.45, ease: EASE }}
           >
             <span className="block text-xl font-medium leading-tight md:text-2xl">
               {quoteLead}{quoteRest.length ? "." : ""}
@@ -115,7 +115,7 @@ export function Hero() {
             className="col-span-12 flex w-full max-w-[15rem] flex-col gap-2 md:col-span-4 md:ml-auto"
             initial={init(0)}
             animate={ready || reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ delay: reduce ? 0 : 0.85, duration: reduce ? 0 : 0.55, ease: EASE }}
+            transition={{ delay: reduce ? 0 : 0.18, duration: reduce ? 0 : 0.4, ease: EASE }}
           >
             <Magnetic href="#menu" className={`${heroAction} border-primary bg-primary text-primary-foreground hover:border-foreground hover:bg-foreground hover:text-background`}>
               {t.hero.menu}

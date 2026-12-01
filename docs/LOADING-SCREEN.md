@@ -1,31 +1,27 @@
 # DOT loading screen
 
-The original logo is rendered in the TanStack server HTML, and the inline
-bootstrap restores the stored theme before paint. There is no server-side sleep:
-the browser receives the page, logo, images and locally hosted font immediately.
+The original logo and inline startup scripts are server-rendered. The head
+restores theme preferences; the body script immediately after the logo starts
+a fixed 2,000 ms deadline independent of hydration and asset completion.
+At 1,800 ms the 200 ms fade begins; at 2,000 ms the overlay is hidden.
+Reduced motion holds the static mark until the same deadline. Keyboard focus
+can dismiss the decorative splash early. Ordinary legal-page navigation does
+not force a two-second splash.
 
-For a full homepage visit or reload, the logo remains visible for at least
-3 seconds after hydration while the actual DOM images decode and fonts become
-ready. Gallery, About and event images are eager with low fetch priority; hero
-beans and logo remain high priority. No duplicate preload image objects are made.
-Images that fail to decode do not trap the visitor. Asset waiting is capped at
-12 seconds after hydration, and a separate 15-second bootstrap fail-open protects
-against missing client JavaScript. Keyboard focus can dismiss the overlay for
-accessibility. The legal pages do not receive the forced three-second hold.
+The logo is centered using the dynamic mobile viewport, safe-area padding,
+fluid dimensions, and a short-landscape size cap. Only the original mark is
+visible. The hero animation starts at release, with shorter entrance delays.
 
-The CSS fade-out is 220 ms. The hero uses a boot-ready subscription to start
-its entrance and real coffee-bean animation only when the loader releases.
-Decorative CSS animation is paused behind the overlay. Reduced motion leaves
-the logo static; the three-second asset-loading interval still applies. The
-homepage clears the anchor and returns to the top on refresh. Ordinary anchor
-navigation does not launch the splash.
+The original logo and real coffee beans remain eager; offscreen About, event
+and gallery photos are lazy again to avoid saturating mobile bandwidth. Eager
+image decoding is best-effort, not a gate. Slow resources continue loading
+after release. A fixed two-second screen cannot guarantee all pictures or the
+application bundle are downloaded on every connection. Browser scheduling,
+main-thread stalls or a backgrounded tab can also affect observed timing.
 
-The original photos are retained; the full image payload is still substantial.
-Preloading helps prevent visible late loads but cannot guarantee completion in
-three seconds on every connection. Optimizing the source images remains important.
+On refresh the homepage clears its anchor and resets to the top. Legal URLs
+remain directly accessible. No new dependencies.
 
-## Validate
-Run the existing typecheck, lint, Vitest and production build. Verify fresh visits,
-refreshes, cached and throttled connections, image failure, mobile/desktop,
-three themes, keyboard focus and reduced motion. Inspect the browser network
-waterfall to ensure images complete before the reveal on normal connections.
+Validate with the existing test/build commands and real-device browser
+measurements on cached and throttled connections, portrait and landscape,
+all themes, and reduced motion.
