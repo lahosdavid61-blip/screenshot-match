@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { SlidersHorizontal, X } from "lucide-react";
 import { useLang } from "@/i18n/LangContext";
 import { useBootReady } from "@/hooks/use-boot-ready";
 import { CONSENT_EVENT, readConsent, saveConsent, rememberPreference, allowsPreference, choiceFromPreferences, type ConsentChoice } from "@/lib/consent";
+
+const THANKS_MS = 2400;
 
 function LatteHeart() {
   return (
@@ -22,25 +26,32 @@ export function CookieConsent() {
   const { t, lang } = useLang();
   const ready = useBootReady();
   const [show, setShow] = useState(false);
+  const [hasChoice, setHasChoice] = useState(false);
   const [thanks, setThanks] = useState(false);
   const [language, setLanguage] = useState(false);
   const [appearance, setAppearance] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const trigger = useRef<HTMLElement | null>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
   const firstButton = useRef<HTMLButtonElement>(null);
+  const focusPanel = useRef(false);
   const copy = t.consent;
 
   useEffect(() => {
-    setShow(readConsent() === null);
+    const saved = readConsent();
+    setHasChoice(saved !== null);
+    setShow(saved === null);
+    setLanguage(allowsPreference("dot-lang", saved));
+    setAppearance(allowsPreference("dot-theme", saved));
     const open = () => {
       trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       window.clearTimeout(timer.current);
       setThanks(false);
-      const saved = readConsent();
-      setLanguage(allowsPreference("dot-lang", saved));
-      setAppearance(allowsPreference("dot-theme", saved));
+      const savedChoice = readConsent();
+      setLanguage(allowsPreference("dot-lang", savedChoice));
+      setAppearance(allowsPreference("dot-theme", savedChoice));
+      focusPanel.current = true;
       setShow(true);
-      requestAnimationFrame(() => firstButton.current?.focus());
     };
     window.addEventListener(CONSENT_EVENT, open);
     return () => {
@@ -49,75 +60,139 @@ export function CookieConsent() {
     };
   }, []);
 
+  useEffect(() => {
+    if (ready && show && focusPanel.current) {
+      focusPanel.current = false;
+      firstButton.current?.focus({ preventScroll: true });
+    }
+  }, [ready, show]);
+
+  function restoreFocus() {
+    const previous = trigger.current;
+    trigger.current = null;
+    requestAnimationFrame(() => {
+      if (previous?.isConnected) previous.focus({ preventScroll: true });
+      else launcher.current?.focus({ preventScroll: true });
+    });
+  }
+
+  function reopen() {
+    trigger.current = launcher.current;
+    window.clearTimeout(timer.current);
+    setThanks(false);
+    const saved = readConsent();
+    setLanguage(allowsPreference("dot-lang", saved));
+    setAppearance(allowsPreference("dot-theme", saved));
+    focusPanel.current = true;
+    setShow(true);
+  }
+
+  function closeSettings() {
+    setShow(false);
+    restoreFocus();
+  }
+
   function choose(choice: ConsentChoice) {
     saveConsent(choice);
     if (allowsPreference("dot-lang", choice)) rememberPreference("dot-lang", lang);
     if (allowsPreference("dot-theme", choice)) rememberPreference("dot-theme", document.documentElement.dataset.theme ?? "emerald");
+    setHasChoice(true);
     setShow(false);
-    // Same neutral acknowledgement for either choice, no pressure to opt in.
+    // Equal acknowledgement for all decisions; never reward only acceptance.
     setThanks(true);
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setThanks(false), 2600);
-    trigger.current?.focus({ preventScroll: true });
-    trigger.current = null;
+    timer.current = window.setTimeout(() => setThanks(false), THANKS_MS);
+    restoreFocus();
   }
 
-  if (!ready) return null;
-  return (
+  function dismissThanks() {
+    window.clearTimeout(timer.current);
+    setThanks(false);
+  }
+
+  if (!ready || typeof document === "undefined") return null;
+  return createPortal(
     <>
-      {show && <section aria-label={copy.title} className="dot-consent-panel border border-border bg-card text-card-foreground">
-        <h2 className="font-display text-lg font-bold">{copy.title}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{copy.body}</p>
-        <a href="/cookies" className="mt-2 inline-block text-sm underline underline-offset-4">{copy.policy}</a>
-        <div className="mt-4 border-y border-border py-3">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm font-semibold">{copy.necessary}</p>
-            <span className="shrink-0 text-xs text-muted-foreground">{copy.always}</span>
+      {hasChoice && !show && <button
+        ref={launcher}
+        type="button"
+        onClick={reopen}
+        className="dot-consent-launcher"
+        aria-label={copy.settings}
+        title={copy.settings}
+        aria-expanded={false}
+      >
+        <SlidersHorizontal className="size-5" aria-hidden="true" />
+      </button>}
+      {show && <section
+        aria-label={copy.title}
+        className="dot-consent-panel border border-border bg-card text-card-foreground"
+        onKeyDown={event => {
+          if (event.key === "Escape" && hasChoice) closeSettings();
+        }}
+      >
+        <header className="dot-consent-header">
+          <div className="flex min-w-0 items-center gap-2">
+            <span className="size-2 shrink-0 rounded-full bg-dot-red" aria-hidden="true" />
+            <h2 className="font-display text-xl font-bold tracking-tight">{copy.title}</h2>
           </div>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{copy.necessaryDetail}</p>
-        </div>
-        <fieldset className="min-w-0">
-          <legend className="sr-only">{copy.options}</legend>
-          <label className="dot-consent-category">
-            <span className="min-w-0">
-              <span className="block text-sm font-semibold">{copy.language}</span>
-              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.languageDetail}</span>
-            </span>
-            <span className="dot-consent-switch">
-              <input type="checkbox" role="switch" checked={language} onChange={e => setLanguage(e.target.checked)} className="dot-consent-toggle" />
-              <span className="dot-consent-track" aria-hidden="true">
-                <span className="dot-consent-thumb" />
+          {hasChoice && <button type="button" className="dot-consent-icon" aria-label={copy.close} onClick={closeSettings}><X className="size-4" aria-hidden="true" /></button>}
+        </header>
+        <div className="dot-consent-body">
+          <p className="text-sm leading-relaxed text-muted-foreground">{copy.body}</p>
+          <a href="/cookies" className="mt-2 inline-flex min-h-8 items-center text-xs font-semibold underline underline-offset-4">{copy.policy}</a>
+          <div className="mt-3 border-y border-border py-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-semibold">{copy.necessary}</p>
+              <span className="dot-consent-active">{copy.always}</span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{copy.necessaryDetail}</p>
+          </div>
+          <fieldset className="min-w-0">
+            <legend className="sr-only">{copy.options}</legend>
+            <label className="dot-consent-category">
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold">{copy.language}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.languageDetail}</span>
               </span>
-            </span>
-          </label>
-          <label className="dot-consent-category">
-            <span className="min-w-0">
-              <span className="block text-sm font-semibold">{copy.appearance}</span>
-              <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.appearanceDetail}</span>
-            </span>
-            <span className="dot-consent-switch">
-              <input type="checkbox" role="switch" checked={appearance} onChange={e => setAppearance(e.target.checked)} className="dot-consent-toggle" />
-              <span className="dot-consent-track" aria-hidden="true">
-                <span className="dot-consent-thumb" />
+              <span className="dot-consent-switch">
+                <input type="checkbox" role="switch" checked={language} onChange={e => setLanguage(e.target.checked)} className="dot-consent-toggle" />
+                <span className="dot-consent-track" aria-hidden="true"><span className="dot-consent-thumb" /></span>
               </span>
-            </span>
-          </label>
-        </fieldset>
-        <div className="flex flex-wrap gap-x-4 gap-y-1 border-b border-border py-3 text-xs text-muted-foreground">
-          <span>{copy.analytics}: {copy.unused}</span>
-          <span>{copy.marketing}: {copy.unused}</span>
+            </label>
+            <label className="dot-consent-category">
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold">{copy.appearance}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{copy.appearanceDetail}</span>
+              </span>
+              <span className="dot-consent-switch">
+                <input type="checkbox" role="switch" checked={appearance} onChange={e => setAppearance(e.target.checked)} className="dot-consent-toggle" />
+                <span className="dot-consent-track" aria-hidden="true"><span className="dot-consent-thumb" /></span>
+              </span>
+            </label>
+          </fieldset>
+          <div className="flex flex-wrap gap-x-4 gap-y-1 pt-3 text-xs text-muted-foreground">
+            <span>{copy.analytics}: {copy.unused}</span>
+            <span>{copy.marketing}: {copy.unused}</span>
+          </div>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-2">
+        <div className="dot-consent-actions">
           <button ref={firstButton} type="button" onClick={() => choose("necessary")} className="dot-consent-action">{copy.reject}</button>
           <button type="button" onClick={() => choose("accepted")} className="dot-consent-action">{copy.accept}</button>
-          <button type="button" onClick={() => choose(choiceFromPreferences(language, appearance))} className="dot-consent-action col-span-2">{copy.save}</button>
+          <button type="button" onClick={() => choose(choiceFromPreferences(language, appearance))} className="dot-consent-action dot-consent-save">{copy.save}</button>
         </div>
       </section>}
-      {thanks && <div role="status" aria-live="polite" className="dot-consent-thanks border border-border bg-card text-card-foreground">
-        <LatteHeart />
-        <p className="text-2xl font-bold tracking-tight">{copy.thanks}</p>
-        <button type="button" aria-label={copy.close} onClick={() => { window.clearTimeout(timer.current); setThanks(false); }} className="dot-consent-close absolute right-2 top-2 flex size-11 items-center justify-center text-lg">×</button>
+      {thanks && <div className="dot-consent-feedback">
+        <div className="dot-consent-backdrop" aria-hidden="true" />
+        <div className="dot-consent-thanks border border-border bg-card text-card-foreground">
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <LatteHeart />
+            <p className="text-2xl font-bold tracking-tight">{copy.thanks}</p>
+          </div>
+          <button type="button" aria-label={copy.close} onClick={dismissThanks} className="dot-consent-icon dot-consent-thanks-close"><X className="size-4" aria-hidden="true" /></button>
+        </div>
       </div>}
-    </>
+    </>,
+    document.body,
   );
 }
